@@ -1,49 +1,107 @@
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 
-type Variant = "primary" | "secondary";
-type Size = "sm" | "md";
+type Variant = "primary" | "dark" | "gold" | "outline" | "outline-light" | "simple";
 
-const base =
-  "inline-flex items-center justify-center rounded-full font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold disabled:opacity-60";
 const variants: Record<Variant, string> = {
-  primary: "bg-ink text-paper hover:bg-ink/90",
-  secondary: "border border-ink/20 text-ink hover:border-ink/50",
-};
-const sizes: Record<Size, string> = {
-  sm: "h-9 px-4 text-sm",
-  md: "h-11 px-6 text-[15px]",
+  primary: "btn",
+  dark: "btn btn-dark",
+  gold: "btn btn-gold",
+  outline: "btn btn-outline",
+  "outline-light": "btn btn-outline-light",
+  simple: "btn btn-simple",
 };
 
-export function buttonClass(variant: Variant = "primary", size: Size = "md", extra = "") {
-  return `${base} ${variants[variant]} ${sizes[size]} ${extra}`;
+export function buttonClass(variant: Variant = "primary", extra = "") {
+  return `${variants[variant]} ${extra}`.trim();
 }
 
 export function ButtonLink({
   variant = "primary",
-  size = "md",
   className = "",
+  children,
   ...props
-}: ComponentProps<typeof Link> & { variant?: Variant; size?: Size }) {
-  return <Link className={buttonClass(variant, size, className)} {...props} />;
+}: ComponentProps<typeof Link> & { variant?: Variant }) {
+  return (
+    <Link className={buttonClass(variant, className)} {...props}>
+      {children}
+    </Link>
+  );
 }
 
 export function Container({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <div className={`mx-auto max-w-6xl px-6 ${className}`}>{children}</div>;
+  return <div className={`wrap ${className}`}>{children}</div>;
 }
 
-export function Eyebrow({ children }: { children: ReactNode }) {
-  return <p className="text-xs font-medium uppercase tracking-[0.18em] text-gold">{children}</p>;
-}
-
-export function PageHeader({ eyebrow, title, lead }: { eyebrow: string; title: string; lead?: string }) {
+export function Eyebrow({ children, light = false, dark = false }: { children: ReactNode; light?: boolean; dark?: boolean }) {
   return (
-    <section className="border-b border-line/70">
-      <Container className="py-20 md:py-28">
-        <Eyebrow>{eyebrow}</Eyebrow>
-        <h1 className="mt-4 max-w-3xl font-serif text-4xl leading-tight tracking-tight md:text-5xl">{title}</h1>
-        {lead && <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink-soft">{lead}</p>}
+    <span className={`subtitle ${light ? "subtitle-light" : ""} ${dark ? "subtitle-dark" : ""}`}>
+      {children}
+    </span>
+  );
+}
+
+export function SectionTitle({
+  subtitle,
+  title,
+  center = false,
+  light = false,
+  size = "default",
+}: {
+  subtitle?: string;
+  title: ReactNode;
+  center?: boolean;
+  light?: boolean;
+  size?: "default" | "sm" | "lg";
+}) {
+  return (
+    <div className={center ? "title-center" : ""}>
+      {subtitle && <Eyebrow light={light}>{subtitle}</Eyebrow>}
+      <h2 className={`section-title ${size === "sm" ? "section-title-sm" : ""} ${size === "lg" ? "section-title-lg" : ""}`}>
+        {title}
+      </h2>
+    </div>
+  );
+}
+
+export function PageHeader({
+  eyebrow,
+  title,
+  lead,
+}: {
+  eyebrow: string;
+  title: string;
+  lead?: string;
+}) {
+  return (
+    <section className="page-header">
+      <Container>
+        <Eyebrow light>{eyebrow}</Eyebrow>
+        <h1>{title}</h1>
+        {lead && <p className="lead">{lead}</p>}
       </Container>
     </section>
+  );
+}
+
+export function Arrow() {
+  return <span className="arrow" aria-hidden="true">→</span>;
+}
+
+export function Socials({ light = false }: { light?: boolean }) {
+  const links = [
+    { label: "f", href: "https://facebook.com", name: "Facebook" },
+    { label: "in", href: "https://instagram.com", name: "Instagram" },
+    { label: "X", href: "https://x.com", name: "X" },
+    { label: "▶", href: "https://youtube.com", name: "YouTube" },
+  ];
+  return (
+    <div className="footer-socials">
+      {links.map((s) => (
+        <a key={s.name} href={s.href} target="_blank" rel="noreferrer" aria-label={s.name}>
+          {s.label}
+        </a>
+      ))}
+    </div>
   );
 }

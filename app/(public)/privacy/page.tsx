@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
 import { Container, PageHeader } from "@/components/ui";
 
-export const metadata: Metadata = { title: "Privacy notice" };
+export const metadata: Metadata = { title: "Privacy Notice" };
 
-// CONFIRM: this is a draft. Have it reviewed before launch, and add the
-// organisation's Data Protection Commission registration details and contact.
 const sections = [
   {
     title: "Who we are",
@@ -40,20 +38,22 @@ export default function PrivacyPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Privacy"
-        title="How we handle your information."
+        eyebrow="privacy"
+        title="How We Handle Your Information."
         lead="We take the trust of our members seriously. This notice explains what we collect, why, and the choices you have."
       />
-      <Container className="py-20">
-        <div className="max-w-2xl space-y-12">
-          {sections.map((s) => (
-            <section key={s.title}>
-              <h2 className="font-serif text-2xl tracking-tight">{s.title}</h2>
-              <p className="mt-3 leading-relaxed text-ink-soft">{s.body}</p>
-            </section>
-          ))}
-        </div>
-      </Container>
+      <section className="section section-light">
+        <Container>
+          <div style={{ maxWidth: 860 }}>
+            {sections.map((s) => (
+              <div className="accordion-item" key={s.title}>
+                <h3 style={{ fontSize: 22, padding: "26px 0 0" }}>{s.title}</h3>
+                <p style={{ padding: "14px 0 26px" }}>{s.body}</p>
+              </div>
+            ))}
+          </div>
+        </Container>
+      </section>
     </>
   );
 }

@@ -1,23 +1,41 @@
 import type { Metadata } from "next";
 import { ContactForm } from "@/components/contact-form";
-import { Container, Eyebrow } from "@/components/ui";
+import { Container, PageHeader } from "@/components/ui";
+import { site } from "@/lib/content";
 
-export const metadata: Metadata = { title: "Contact" };
+export const metadata: Metadata = { title: "Contacts" };
 
 export default function ContactPage() {
   return (
-    <Container className="grid gap-16 py-20 md:py-28 lg:grid-cols-[2fr_3fr]">
-      <div>
-        <Eyebrow>Contact</Eyebrow>
-        <h1 className="mt-4 font-serif text-4xl leading-tight tracking-tight md:text-5xl">Get in touch.</h1>
-        <p className="mt-6 text-lg leading-relaxed text-ink-soft">
-          Questions about our programmes, interested in partnering with us, or want to volunteer? Send us a message and
-          we&rsquo;ll reply by email.
-        </p>
-      </div>
-      <div className="rounded-3xl border border-line/70 bg-white/60 p-6 sm:p-10">
-        <ContactForm />
-      </div>
-    </Container>
+    <>
+      <PageHeader
+        eyebrow="contacts"
+        title="Get in Touch."
+        lead="Questions about our programmes, interested in partnering with us, or want to volunteer? Send us a message and we'll reply by email."
+      />
+      <section className="section section-light">
+        <Container>
+          <div className="split" style={{ alignItems: "start" }}>
+            <div>
+              <h3 style={{ fontSize: 26 }}>Visit or write to us</h3>
+              <p style={{ marginTop: 24 }}>
+                {site.address.map((line) => (
+                  <span key={line} style={{ display: "block" }}>{line}</span>
+                ))}
+              </p>
+              <p style={{ marginTop: 24 }}>
+                <a href={`mailto:${site.email}`} className="text-gold">{site.email}</a>
+              </p>
+              <p>
+                <a href={`tel:${site.phone.replace(/\s/g, "")}`}>{site.phone}</a>
+              </p>
+            </div>
+            <div className="form-card">
+              <ContactForm />
+            </div>
+          </div>
+        </Container>
+      </section>
+    </>
   );
 }

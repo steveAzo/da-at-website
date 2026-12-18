@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 const inputBase =
-  "mt-2 block w-full rounded-xl border bg-white px-4 py-3 text-[15px] text-ink placeholder:text-muted/70 transition-colors focus:outline-none focus:ring-2 focus:ring-gold/30";
+  "mt-2 block w-full border bg-white px-4 py-3.5 text-[15px] text-ink placeholder:text-muted/70 transition-colors focus:outline-none focus:border-gold";
 
 export function inputClass(error?: string) {
   return `${inputBase} ${error ? "border-red-400 focus:border-red-400" : "border-line focus:border-gold"}`;
@@ -22,7 +22,7 @@ export function Field({
 }) {
   return (
     <div>
-      <label htmlFor={name} className="text-sm font-medium">
+      <label htmlFor={name} className="form-label">
         {label}
         {optional && <span className="ml-1 font-normal text-muted">(optional)</span>}
       </label>
@@ -46,7 +46,7 @@ export function Honeypot() {
 
 export function FormSuccess({ title, message }: { title: string; message: string }) {
   return (
-    <div className="rounded-2xl border border-line/70 bg-white p-10 text-center">
+    <div className="form-card text-center">
       <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-gold-soft text-gold">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
           <path d="M5 12l5 5L20 7" />

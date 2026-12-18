@@ -84,7 +84,7 @@ export function RegistrationForm() {
           {interests.map((i) => (
             <label key={i.value} className="cursor-pointer">
               <input type="checkbox" name="interests" value={i.value} className="peer sr-only" />
-              <span className="inline-block rounded-full border border-line bg-white px-4 py-2 text-sm text-ink-soft transition-colors peer-checked:border-ink peer-checked:bg-ink peer-checked:text-paper peer-focus-visible:ring-2 peer-focus-visible:ring-gold/40">
+              <span className="tag-option inline-block px-4 py-2 text-sm">
                 {i.label}
               </span>
             </label>
@@ -97,7 +97,7 @@ export function RegistrationForm() {
         I&rsquo;m already in a Da&rsquo;at Elohim WhatsApp group or follow the channel.
       </label>
 
-      <div className="rounded-xl bg-sand/70 p-4">
+      <div className="bg-sand/70 p-4">
         <label className="flex items-start gap-3 text-sm leading-relaxed">
           <input type="checkbox" name="consent" className="mt-0.5 h-4 w-4 shrink-0 accent-ink" />
           <span>
@@ -114,7 +114,7 @@ export function RegistrationForm() {
 
       {formError && <p className="text-sm text-red-600">{formError}</p>}
 
-      <button type="submit" disabled={submitting} className={buttonClass("primary", "md", "w-full sm:w-auto")}>
+      <button type="submit" disabled={submitting} className={buttonClass("primary", "w-full sm:w-auto")}>
         {submitting ? "Registering…" : "Register"}
       </button>
     </form>

@@ -67,7 +67,7 @@ export function ContactForm() {
         <textarea id="message" name="message" rows={6} required className={inputClass(errors.message)} />
       </Field>
       {formError && <p className="text-sm text-red-600">{formError}</p>}
-      <button type="submit" disabled={submitting} className={buttonClass("primary", "md", "w-full sm:w-auto")}>
+      <button type="submit" disabled={submitting} className={buttonClass("primary", "w-full sm:w-auto")}>
         {submitting ? "Sending…" : "Send message"}
       </button>
     </form>

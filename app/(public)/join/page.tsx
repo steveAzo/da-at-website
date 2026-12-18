@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { RegistrationForm } from "@/components/registration-form";
-import { Container, Eyebrow } from "@/components/ui";
+import { Container, PageHeader } from "@/components/ui";
 
-export const metadata: Metadata = { title: "Join" };
+export const metadata: Metadata = { title: "Join the Community" };
 
 const benefits = [
   "Hear first about new leadership cohorts and how to apply",
@@ -13,27 +13,33 @@ const benefits = [
 
 export default function JoinPage() {
   return (
-    <Container className="grid gap-16 py-20 md:py-28 lg:grid-cols-[2fr_3fr]">
-      <div>
-        <Eyebrow>Membership</Eyebrow>
-        <h1 className="mt-4 font-serif text-4xl leading-tight tracking-tight md:text-5xl">Join the community.</h1>
-        <p className="mt-6 text-lg leading-relaxed text-ink-soft">
-          Already in one of our WhatsApp groups? Registering here gives us one accurate record of every member, so we
-          can serve you better.
-        </p>
-        <ul className="mt-10 space-y-4">
-          {benefits.map((b) => (
-            <li key={b} className="flex gap-3 text-ink-soft">
-              <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold" />
-              {b}
-            </li>
-          ))}
-        </ul>
-        <p className="mt-10 text-sm text-muted">It takes under three minutes.</p>
-      </div>
-      <div className="rounded-3xl border border-line/70 bg-white/60 p-6 sm:p-10">
-        <RegistrationForm />
-      </div>
-    </Container>
+    <>
+      <PageHeader
+        eyebrow="membership"
+        title="Join the Community."
+        lead="Already in one of our WhatsApp groups? Registering here gives us one accurate record of every member, so we can serve you better."
+      />
+      <section className="section section-light">
+        <Container>
+          <div className="split" style={{ alignItems: "start" }}>
+            <div>
+              <h3 style={{ fontSize: 26 }}>Why register?</h3>
+              <ul style={{ listStyle: "none", padding: 0, margin: "28px 0 0" }}>
+                {benefits.map((b) => (
+                  <li key={b} style={{ display: "flex", gap: 14, marginBottom: 18 }}>
+                    <span style={{ color: "var(--gold)", fontSize: 20, lineHeight: 1 }}>•</span>
+                    <span>{b}</span>
+                  </li>
+                ))}
+              </ul>
+              <p style={{ marginTop: 30, fontSize: 14 }}>It takes under three minutes.</p>
+            </div>
+            <div className="form-card">
+              <RegistrationForm />
+            </div>
+          </div>
+        </Container>
+      </section>
+    </>
   );
 }
