@@ -107,7 +107,7 @@ export const interests = [
 
 export const events = [
   { day: "07", month: "Jan", title: "Weekly Discussion: Faith in Public Life", time: "6:30 PM", place: "Online · WhatsApp & Channel", image: "/images/service-1.jpg", body: "We open the year with a conversation on how conviction shapes public life, policy and the way we show up in our communities." },
-  { day: "21", month: "Jan", title: "Leadership Cohort — Orientation", time: "10:00 AM", place: "Accra & Online", image: "/images/service-2.jpg", body: "New members of the leadership cohort meet for the first time, set intentions and begin the journey together." },
+  { day: "21", month: "Jan", title: "Leadership Cohort: Orientation", time: "10:00 AM", place: "Accra & Online", image: "/images/service-2.jpg", body: "New members of the leadership cohort meet for the first time, set intentions and begin the journey together." },
   { day: "11", month: "Feb", title: "Scholarship & Society Talk", time: "5:00 PM", place: "Online", image: "/images/service-3.jpg", body: "A guest speaker explores what it means to pursue excellent scholarship while remaining rooted in service." },
   { day: "04", month: "Mar", title: "Community Service Day", time: "9:00 AM", place: "Accra", image: "/images/post-8.jpg", body: "A day of practical service as we put our conversations into action in the neighbourhoods we call home." },
 ];
@@ -132,7 +132,7 @@ export const posts: Post[] = [
     excerpt: "Why asking honest questions is one of the most faithful things a community can do.",
     body: [
       "Every strong community begins with a question. Ours began with a simple one: how do we grow together in faith, in knowledge and in the habits of leadership that our communities urgently need?",
-      "Week after week, members brought their questions — about scripture, about scholarship, about the pressures of everyday life in Ghana. We discovered that the questions we were afraid to ask were the very ones that brought us closer.",
+      "Week after week, members brought their questions about scripture, about scholarship, about the pressures of everyday life in Ghana. We discovered that the questions we were afraid to ask were the very ones that brought us closer.",
       "Da'at Elohim is not a place where doubt is hidden. It is a place where curiosity is welcomed, where conviction is tested and where learning is shared freely. That is the kind of community we are building.",
     ],
   },
@@ -168,7 +168,7 @@ export const posts: Post[] = [
     image: "/images/post-7.jpg",
     excerpt: "The most valuable things we share are not things at all.",
     body: [
-      "A community is measured by what its members are willing to give — time, attention, encouragement — and by how gracefully they receive the same from others.",
+      "A community is measured by what its members are willing to give (time, attention, encouragement) and by how gracefully they receive the same from others.",
       "Our weekly discussions are built on that exchange. Someone asks, someone listens, someone offers a perspective, and everyone leaves with a little more than they came with.",
     ],
   },
@@ -180,7 +180,7 @@ export const posts: Post[] = [
     image: "/images/post-8.jpg",
     excerpt: "One member's journey through study, service and leadership.",
     body: [
-      "When she first joined a weekly discussion, she came mostly to listen. A few months later she was facilitating a session of her own — and today she mentors new members in our leadership cohort.",
+      "When she first joined a weekly discussion, she came mostly to listen. A few months later she was facilitating a session of her own, and today she mentors new members in our leadership cohort.",
       "Her story is one of many. It reminds us that growth is gradual, that community makes room for each stage, and that hope is often passed from one person to another.",
     ],
   },

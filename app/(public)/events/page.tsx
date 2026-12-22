@@ -10,7 +10,7 @@ export default function EventsPage() {
       <PageHeader
         eyebrow="calendar"
         title="Our Events."
-        lead="Gatherings, discussions and service days — there is always a place for you in the life of the community."
+        lead="Gatherings, discussions and service days. There is always a place for you in the life of the community."
       />
       <section className="section section-light">
         <Container>

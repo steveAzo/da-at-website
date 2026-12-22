@@ -78,7 +78,7 @@ export default function ProgrammesPage() {
             <SectionTitle center subtitle="coming soon" title="A Library of Past Sessions" />
             <p style={{ marginTop: 24 }}>
               We are building a home for recorded discussions, publications and training materials, so the knowledge
-              shared in our community is preserved for every member — and available to anyone who wants to learn.
+              shared in our community is preserved for every member, and available to anyone who wants to learn.
             </p>
             <div style={{ marginTop: 30 }}>
               <ButtonLink href="/join">Register as a member</ButtonLink>

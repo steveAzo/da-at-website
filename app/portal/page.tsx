@@ -13,7 +13,7 @@ export default async function PortalDashboardPage() {
   const profile = await requireProfile();
   const joined = profile.createdAt
     ? new Date(profile.createdAt).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })
-    : "—";
+    : "-";
 
   return (
     <div className="portal-grid">
@@ -54,10 +54,10 @@ export default async function PortalDashboardPage() {
           <Link href="/portal/profile" className="btn-simple">Edit <span className="arrow">→</span></Link>
         </div>
         <dl className="portal-dl">
-          <div><dt>Full name</dt><dd>{profile.fullName || "—"}</dd></div>
-          <div><dt>Email</dt><dd>{profile.email || "—"}</dd></div>
-          <div><dt>Phone</dt><dd>{profile.phone || "—"}</dd></div>
-          <div><dt>Location</dt><dd>{profile.location || "—"}</dd></div>
+          <div><dt>Full name</dt><dd>{profile.fullName || "-"}</dd></div>
+          <div><dt>Email</dt><dd>{profile.email || "-"}</dd></div>
+          <div><dt>Phone</dt><dd>{profile.phone || "-"}</dd></div>
+          <div><dt>Location</dt><dd>{profile.location || "-"}</dd></div>
         </dl>
       </section>
 

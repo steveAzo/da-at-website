@@ -18,7 +18,7 @@ export default function FaqsPage() {
             <div>
               <SectionTitle subtitle="answers" title="Good Questions Welcome" />
               <p style={{ marginTop: 24 }}>
-                If your question isn't here, write to us — a real person will reply.
+                If your question isn't here, write to us. A real person will reply.
               </p>
               <div style={{ marginTop: 28 }}>
                 <ButtonLink href="/contact" variant="simple">Ask us anything →</ButtonLink>

@@ -10,7 +10,7 @@ export default function VisitPage() {
       <PageHeader
         eyebrow="plan a visit"
         title="Come and See."
-        lead="You are welcome at any of our gatherings — online or in person. Here is what to expect."
+        lead="You are welcome at any of our gatherings, online or in person. Here is what to expect."
       />
       <section className="section section-light">
         <Container>
@@ -23,7 +23,7 @@ export default function VisitPage() {
               <SectionTitle subtitle="what to expect" title="A Welcoming Conversation" />
               <p>
                 Come as you are. A typical gathering begins with a welcome, moves into a short contribution and then
-                opens into discussion. You can take part as much as you like — listening is welcome too.
+                opens into discussion. You can take part as much as you like. Listening is welcome too.
               </p>
               <p>
                 Most engagements are held online through WhatsApp and our channel, with occasional in-person

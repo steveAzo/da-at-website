@@ -89,7 +89,7 @@ export function SiteHeader() {
         aria-hidden={!searchOpen}
       >
         <button type="button" className="search-close" aria-label="Close search" onClick={() => setSearchOpen(false)}>
-          Ã—
+          Ã×
         </button>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/newlogo.png" alt={site.name} />

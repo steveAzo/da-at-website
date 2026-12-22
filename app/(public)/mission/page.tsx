@@ -22,7 +22,7 @@ export default function MissionPage() {
             <div className="split-content">
               <SectionTitle subtitle="what we believe" title="Conviction and Curiosity Belong Together" />
               <p>
-                Faith is not the end of thinking — it is the beginning of a deeper kind of learning. We create room
+                Faith is not the end of thinking. It is the beginning of a deeper kind of learning. We create room
                 for thoughtful questions, honest conversation and the kind of scholarship that serves others.
               </p>
               <p>

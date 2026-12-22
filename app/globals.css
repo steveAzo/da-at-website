@@ -1176,7 +1176,7 @@ label:has(input:checked) .tag-option,
 
 /* Hero */
 .m-hero {
-  background: #fff;
+  background: var(--gold-soft);
   padding: 150px 0 0;
   border-bottom: 1px solid var(--line);
 }
@@ -1188,8 +1188,8 @@ label:has(input:checked) .tag-option,
 }
 .m-hero-copy { padding: 30px 0 60px; max-width: 640px; }
 .m-hero-title {
-  font-size: clamp(38px, 4.8vw, 68px);
-  line-height: 1.04;
+  font-size: clamp(40px, 4.8vw, 68px);
+  line-height: 1.06;
   letter-spacing: -1.5px;
   color: var(--ink);
   margin: 0 0 24px;
@@ -1233,6 +1233,15 @@ label:has(input:checked) .tag-option,
 
 .m-hero-media { position: relative; }
 .m-hero-placeholder { min-height: 560px; }
+.m-hero-image {
+  width: 100%;
+  min-height: 560px;
+  height: 100%;
+  max-height: 680px;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+}
 .m-hero-float {
   position: absolute;
   left: -30px;

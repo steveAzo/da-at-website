@@ -13,12 +13,11 @@ export function Hero() {
     <section className="m-hero" aria-label="Introduction">
       <div className="wrap m-hero-grid">
         <div className="m-hero-copy">
-          <p className="m-eyebrow">{slide.sub}</p>
           <h1 className="m-hero-title">
             Growing in <span>Faith</span>, Knowledge and Leadership.
           </h1>
           <p className="m-hero-text">
-            Da&apos;at Elohim is a community for thoughtful conversation, spiritual growth and practical leadership &mdash; together, week after week.
+            Da&apos;at Elohim is a community for thoughtful conversation, spiritual growth and practical leadership.
           </p>
           <div className="m-hero-actions">
             <Link href="/join" className="btn">Join the community</Link>
@@ -37,7 +36,12 @@ export function Hero() {
         </div>
 
         <div className="m-hero-media">
-          <ImagePlaceholder label="Hero image placeholder" aspect="4 / 5" className="m-hero-placeholder" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/Joyful%20Friendship%20Portrait%20(1).png"
+            alt="Joyful friendship portrait"
+            className="m-hero-image"
+          />
           <div className="m-hero-float">
             <p className="m-hero-float-value">{stats[1].value}</p>
             <p className="m-hero-float-label">{stats[1].label}</p>
@@ -73,7 +77,6 @@ export function VideoCta() {
     <section className="m-media-band">
       <div className="wrap m-media-band-inner">
         <div className="m-media-band-copy">
-          <p className="m-eyebrow">Our community</p>
           <h2 className="section-title">A place to belong, learn and grow.</h2>
           <p className="lead" style={{ marginTop: 18 }}>
             From weekly discussions to leadership cohorts, Da&apos;at Elohim brings people together around faith, knowledge and service.
@@ -98,7 +101,6 @@ export function Testimonials() {
       <div className="wrap">
         <div className="m-section-head">
           <div>
-            <p className="m-eyebrow">Testimonials</p>
             <h2 className="section-title">Real stories from our community.</h2>
           </div>
           <p className="lead" style={{ maxWidth: 420 }}>
@@ -133,7 +135,6 @@ export function FaqSection() {
     <section className="section section-sand">
       <div className="wrap m-faq-grid">
         <div className="m-faq-aside">
-          <p className="m-eyebrow">FAQs</p>
           <h2 className="section-title">Everything you need to know before you join.</h2>
           <p className="lead" style={{ marginTop: 20 }}>
             A few common questions about Da&apos;at Elohim, our programmes and how to get involved.

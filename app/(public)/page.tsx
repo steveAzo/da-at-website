@@ -47,10 +47,9 @@ export default function HomePage() {
       <section className="section section-light">
         <div className="wrap m-about-grid">
           <div className="m-about-media">
-            <p className="m-eyebrow">About us</p>
             <h2 className="section-title">A community committed to growth that matters.</h2>
             <p className="lead" style={{ marginTop: 22 }}>
-              {site.description} We bring religious, academic, social and developmental questions into the open &mdash; guided by thoughtful contributors and shared with the whole community.
+              {site.description} We bring religious, academic, social and developmental questions into the open, guided by thoughtful contributors and shared with the whole community.
             </p>
             <ButtonLink href="/about" style={{ marginTop: 10 }}>More about us</ButtonLink>
 
@@ -85,8 +84,7 @@ export default function HomePage() {
         <div className="wrap">
           <div className="m-section-head m-section-head-row">
             <div>
-              <p className="m-eyebrow">What we do</p>
-              <h2 className="section-title">Programmes and spaces for every kind of growth.</h2>
+                <h2 className="section-title">Programmes and spaces for every kind of growth.</h2>
             </div>
             <p className="lead" style={{ maxWidth: 420 }}>
               From weekly discussions to leadership training, there is a place for you here.
@@ -118,8 +116,7 @@ export default function HomePage() {
       <section className="m-cta-band">
         <div className="wrap m-cta-band-inner">
           <div>
-            <p className="m-eyebrow m-eyebrow-light">Get started</p>
-            <h2 className="section-title" style={{ color: "#fff" }}>Ready to take the next step in your growth?</h2>
+              <h2 className="section-title" style={{ color: "#fff" }}>Ready to take the next step in your growth?</h2>
             <p className="lead" style={{ color: "rgba(255,255,255,.72)", marginTop: 18, maxWidth: 620 }}>
               Join a community that is serious about faith, learning, leadership and service.
             </p>
@@ -135,7 +132,6 @@ export default function HomePage() {
       <section className="section section-light">
         <div className="wrap">
           <div className="m-section-head center">
-            <p className="m-eyebrow">How it works</p>
             <h2 className="section-title">Your path to growth, made simple.</h2>
             <p className="lead" style={{ margin: "20px auto 0" }}>
               Becoming part of Da&apos;at Elohim is easy. Here&apos;s how to get started.
@@ -184,8 +180,7 @@ export default function HomePage() {
         <div className="wrap">
           <div className="m-section-head m-section-head-row">
             <div>
-              <p className="m-eyebrow">Journal &amp; insights</p>
-              <h2 className="section-title">Reflections for a life of purpose.</h2>
+                <h2 className="section-title">Reflections for a life of purpose.</h2>
             </div>
             <ButtonLink href="/journal" variant="simple">More posts <Arrow /></ButtonLink>
           </div>

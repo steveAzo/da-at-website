@@ -41,7 +41,7 @@ export default function GivingPage() {
               <SectionTitle subtitle="give now" title="Support the Community" />
               <p style={{ marginTop: 24 }}>
                 Give towards a cause that matters to you. If you would rather speak with someone first, reach us
-                through the contact page — we are happy to help.
+                through the contact page. We are happy to help.
               </p>
             </div>
             <div className="form-card">
