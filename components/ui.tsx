@@ -105,3 +105,26 @@ export function Socials({ light = false }: { light?: boolean }) {
     </div>
   );
 }
+
+export function ImagePlaceholder({
+  label = "Image placeholder",
+  className = "",
+  aspect = "4 / 3",
+}: {
+  label?: string;
+  className?: string;
+  aspect?: string;
+}) {
+  return (
+    <div className={`img-placeholder ${className}`.trim()} style={{ aspectRatio: aspect }} role="img" aria-label={label}>
+      <div className="img-placeholder-inner">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="16" rx="2" />
+          <circle cx="8.5" cy="9" r="1.3" />
+          <path d="M21 16l-5.2-5.2a1 1 0 00-1.42 0L5 20" />
+        </svg>
+        <span>{label}</span>
+      </div>
+    </div>
+  );
+}

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ButtonLink, Container, PageHeader, SectionTitle } from "@/components/ui";
+import { ButtonLink, Container, PageHeader, SectionTitle , ImagePlaceholder} from "@/components/ui";
 import { events } from "@/lib/content";
 
 export const metadata: Metadata = { title: "Events" };
@@ -20,9 +20,7 @@ export default function EventsPage() {
             {events.map((e) => (
               <article className="card" key={e.title}>
                 <div className="card-image">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={e.image} alt={e.title} />
-                  <div className="mask" />
+                  <ImagePlaceholder label="Event image placeholder" aspect="4 / 3" />
                 </div>
                 <div className="card-body" style={{ display: "flex", gap: 22, alignItems: "flex-start" }}>
                   <div className="event-date" style={{ minWidth: 66, paddingRight: 18 }}>

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -30,27 +30,23 @@ export function SiteHeader() {
         <div className="wrap header-inner">
           <Link href="/" className="brand" aria-label={`${site.name} home`}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/images/bird-contrast.png" alt={site.name} />
+            <img src="/newlogo.png" alt={site.name} />
           </Link>
 
-          <nav className="main-nav" aria-label="Main navigation">
-            {nav.map((item) => (
-              <div className="nav-item" key={item.label}>
-                <Link href={item.href} className="nav-link">
+          <nav className="main-nav" aria-label="Primary navigation">
+            {[
+              { label: "About", href: "/about" },
+              { label: "Programmes", href: "/programmes" },
+              { label: "Journal", href: "/journal" },
+              { label: "Contact", href: "/contact" },
+            ].map((item) => {
+              const active = pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href));
+              return (
+                <Link key={item.href} href={item.href} className={`nav-link ${active ? "is-active" : ""}`}>
                   {item.label}
-                  {item.children && <span className="caret">▾</span>}
                 </Link>
-                {item.children && (
-                  <div className="dropdown">
-                    {item.children.map((child) => (
-                      <Link key={child.label} href={child.href}>
-                        {child.label}
-                      </Link>
-                    ))}
-                  </div>
-                )}
-              </div>
-            ))}
+              );
+            })}
           </nav>
 
           <div className="header-actions">
@@ -65,6 +61,9 @@ export function SiteHeader() {
                 <path d="M15.5 15.5L21 21" />
               </svg>
             </button>
+            <Link href="/portal" style={{ fontFamily: "var(--font-kumbh), sans-serif", fontSize: 14, fontWeight: 700, color: "var(--ink)" }}>
+              Portal
+            </Link>
             <ButtonLink href="/giving" className="btn-sm">
               Give Now
             </ButtonLink>
@@ -90,10 +89,10 @@ export function SiteHeader() {
         aria-hidden={!searchOpen}
       >
         <button type="button" className="search-close" aria-label="Close search" onClick={() => setSearchOpen(false)}>
-          ×
+          Ã—
         </button>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/images/bird-contrast.png" alt={site.name} />
+        <img src="/newlogo.png" alt={site.name} />
         <form action="/journal" method="get" onSubmit={() => setSearchOpen(false)}>
           <input className="search-field" type="search" name="q" placeholder="Type words and hit enter" aria-label="Search" />
           <p className="search-hint">SEARCH OUR COMMUNITY</p>
@@ -103,7 +102,7 @@ export function SiteHeader() {
       <div className={`mobile-menu ${menuOpen ? "open" : ""}`} aria-hidden={!menuOpen}>
         <div className="mobile-menu-head">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/bird-contrast.png" alt={site.name} />
+          <img src="/newlogo.png" alt={site.name} />
           <button type="button" className="icon-btn" aria-label="Close menu" onClick={() => setMenuOpen(false)}>
             <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
               <path d="M6 6l12 12M18 6L6 18" />
@@ -118,13 +117,14 @@ export function SiteHeader() {
                 <div style={{ paddingLeft: 18 }}>
                   {item.children.map((child) => (
                     <Link key={child.label} href={child.href} style={{ fontSize: 15, padding: "8px 0" }}>
-                      — {child.label}
+                      â€” {child.label}
                     </Link>
                   ))}
                 </div>
               )}
             </div>
           ))}
+          <Link href="/portal" style={{ marginTop: 10 }}>Portal</Link>
           <ButtonLink href="/giving" className="btn-gold" style={{ marginTop: 30 }}>
             Give Now
           </ButtonLink>

@@ -1,147 +1,171 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { heroSlides, testimonials, worship } from "@/lib/content";
+import { useState } from "react";
+import { faqs, heroSlides, stats, testimonials } from "@/lib/content";
+import { ImagePlaceholder } from "./ui";
 
 export function Hero() {
   const [active, setActive] = useState(0);
-
-  useEffect(() => {
-    const id = window.setInterval(() => setActive((a) => (a + 1) % heroSlides.length), 6500);
-    return () => window.clearInterval(id);
-  }, []);
+  const slide = heroSlides[active];
 
   return (
-    <section className="hero" aria-label="Introduction">
-      {heroSlides.map((slide, i) => (
-        <div
-          key={slide.image}
-          className={`hero-slide ${i === active ? "active" : ""}`}
-          style={{ backgroundImage: `url(${slide.image})` }}
-        />
-      ))}
-      <div className="hero-overlay" />
-      <div className="hero-content">
-        <p className="hero-sub">{heroSlides[active].sub}</p>
-        <h1 className="hero-title">{heroSlides[active].title}</h1>
-        <p className="hero-text">
-          A community in Ghana growing through conversation, training and service — together, week after week.
-        </p>
-        <div className="hero-buttons">
-          <Link href="/about" className="btn btn-outline-light">
-            Read More
-          </Link>
-          <Link href="/join" className="btn btn-gold">
-            Join the community
-          </Link>
+    <section className="m-hero" aria-label="Introduction">
+      <div className="wrap m-hero-grid">
+        <div className="m-hero-copy">
+          <p className="m-eyebrow">{slide.sub}</p>
+          <h1 className="m-hero-title">
+            Growing in <span>Faith</span>, Knowledge and Leadership.
+          </h1>
+          <p className="m-hero-text">
+            Da&apos;at Elohim is a community for thoughtful conversation, spiritual growth and practical leadership &mdash; together, week after week.
+          </p>
+          <div className="m-hero-actions">
+            <Link href="/join" className="btn">Join the community</Link>
+            <Link href="/about" className="btn btn-outline">Learn more</Link>
+          </div>
+
+          <div className="m-hero-trust">
+            <div className="m-avatar-row" aria-hidden="true">
+              <span className="m-avatar">D</span>
+              <span className="m-avatar">E</span>
+              <span className="m-avatar">A</span>
+              <span className="m-avatar">+</span>
+            </div>
+            <p>Trusted by a growing community across Ghana</p>
+          </div>
+        </div>
+
+        <div className="m-hero-media">
+          <ImagePlaceholder label="Hero image placeholder" aspect="4 / 5" className="m-hero-placeholder" />
+          <div className="m-hero-float">
+            <p className="m-hero-float-value">{stats[1].value}</p>
+            <p className="m-hero-float-label">{stats[1].label}</p>
+          </div>
         </div>
       </div>
-      <div className="hero-dots">
-        {heroSlides.map((slide, i) => (
-          <button
-            key={slide.image}
-            type="button"
-            className={`hero-dot ${i === active ? "active" : ""}`}
-            aria-label={`Go to slide ${i + 1}`}
-            onClick={() => setActive(i)}
-          />
+
+      <div className="wrap m-hero-stats">
+        {stats.map((s) => (
+          <div className="m-stat" key={s.label}>
+            <p className="m-stat-value">{s.value}</p>
+            <p className="m-stat-label">{s.label}</p>
+          </div>
         ))}
+        <div className="m-hero-dots" aria-label="Hero slides">
+          {heroSlides.map((item, i) => (
+            <button
+              key={item.title}
+              type="button"
+              className={`hero-dot ${i === active ? "active" : ""}`}
+              aria-label={`Show slide ${i + 1}`}
+              onClick={() => setActive(i)}
+            />
+          ))}
+        </div>
       </div>
     </section>
   );
 }
 
 export function VideoCta() {
-  const [open, setOpen] = useState(false);
-
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, []);
-
   return (
-    <>
-      <section className="video-cta section-light" style={{ padding: 0 }}>
-        <button type="button" className="play-btn" onClick={() => setOpen(true)} aria-label="Play video">
-          PLAY
-        </button>
-      </section>
-      <div
-        className={`video-modal ${open ? "open" : ""}`}
-        role="dialog"
-        aria-label="Video"
-        aria-hidden={!open}
-        onClick={() => setOpen(false)}
-      >
-        {open && (
-          <iframe
-            src="https://www.youtube.com/embed/ckbsVvGl5x4?autoplay=1"
-            title="Our community in motion"
-            allow="autoplay; encrypted-media; picture-in-picture"
-            allowFullScreen
-          />
-        )}
-      </div>
-    </>
-  );
-}
-
-export function AudioSection() {
-  return (
-    <section className="section-sm" style={{ background: "var(--night)" }}>
-      <div className="wrap">
-        <div className="audio-wrap">
-          <div className="audio-cover" style={{ backgroundImage: `url(${worship.cover})` }} />
-          <div className="audio-info">
-            <p className="audio-label">{worship.label}</p>
-            <h3 className="audio-title">{worship.title}</h3>
-            <p className="audio-desc">{worship.description}</p>
-            <audio className="audio-player" controls preload="none" src={worship.audio} />
-          </div>
+    <section className="m-media-band">
+      <div className="wrap m-media-band-inner">
+        <div className="m-media-band-copy">
+          <p className="m-eyebrow">Our community</p>
+          <h2 className="section-title">A place to belong, learn and grow.</h2>
+          <p className="lead" style={{ marginTop: 18 }}>
+            From weekly discussions to leadership cohorts, Da&apos;at Elohim brings people together around faith, knowledge and service.
+          </p>
+          <Link href="/about" className="btn" style={{ marginTop: 10 }}>Discover our story</Link>
+        </div>
+        <div className="m-media-band-media">
+          <ImagePlaceholder label="Video / feature image placeholder" aspect="16 / 10" />
         </div>
       </div>
     </section>
   );
 }
 
+export function AudioSection() {
+  return null;
+}
+
 export function Testimonials() {
-  const [active, setActive] = useState(0);
-  const item = testimonials[active];
-
-  useEffect(() => {
-    const id = window.setInterval(() => setActive((a) => (a + 1) % testimonials.length), 8000);
-    return () => window.clearInterval(id);
-  }, []);
-
   return (
-    <section className="section-dark testimonials-layout">
-      <div className="testimonials-image" role="img" aria-label="Community members" />
-      <div className="testimonials-content">
-        <span className="subtitle subtitle-light">Testimonials</span>
-        <h2 className="section-title">Members About Us</h2>
-        <p className="testimonial-quote">“{item.quote}”</p>
-        <div className="testimonial-author">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={item.avatar} alt={item.name} />
+    <section className="section section-light">
+      <div className="wrap">
+        <div className="m-section-head">
           <div>
-            <h4>{item.name}</h4>
-            <span>{item.role}</span>
+            <p className="m-eyebrow">Testimonials</p>
+            <h2 className="section-title">Real stories from our community.</h2>
+          </div>
+          <p className="lead" style={{ maxWidth: 420 }}>
+            Hear how members are growing in faith, confidence and purpose through Da&apos;at Elohim.
+          </p>
+        </div>
+
+        <div className="m-testimonial-grid">
+          {testimonials.map((t) => (
+            <article className="m-testimonial-card" key={t.name}>
+              <p className="m-testimonial-quote">&ldquo;{t.quote}&rdquo;</p>
+              <div className="m-testimonial-author">
+                <div className="m-avatar m-avatar-lg" aria-hidden="true">
+                  {t.name.split(/\s+/).map((p) => p[0]).slice(0, 2).join("")}
+                </div>
+                <div>
+                  <h4 className="m-testimonial-name">{t.name}</h4>
+                  <p className="m-testimonial-role">{t.role}</p>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function FaqSection() {
+  const [open, setOpen] = useState<number>(0);
+  return (
+    <section className="section section-sand">
+      <div className="wrap m-faq-grid">
+        <div className="m-faq-aside">
+          <p className="m-eyebrow">FAQs</p>
+          <h2 className="section-title">Everything you need to know before you join.</h2>
+          <p className="lead" style={{ marginTop: 20 }}>
+            A few common questions about Da&apos;at Elohim, our programmes and how to get involved.
+          </p>
+          <div className="m-faq-contact">
+            <ImagePlaceholder label="Contact image placeholder" aspect="4 / 3" />
+            <div className="m-faq-contact-card">
+              <h3>Still have questions?</h3>
+              <p>Reach out and we&apos;ll be happy to help.</p>
+              <Link href="/contact" className="btn btn-sm">Contact us</Link>
+            </div>
           </div>
         </div>
-        <div className="testimonial-dots">
-          {testimonials.map((t, i) => (
-            <button
-              key={t.name}
-              type="button"
-              className={`testimonial-dot ${i === active ? "active" : ""}`}
-              aria-label={`Testimonial ${i + 1}`}
-              onClick={() => setActive(i)}
-            />
-          ))}
+
+        <div className="m-faq-list">
+          {faqs.map((faq, i) => {
+            const isOpen = open === i;
+            return (
+              <div className={`m-faq-item ${isOpen ? "open" : ""}`} key={faq.q}>
+                <button
+                  type="button"
+                  className="m-faq-q"
+                  aria-expanded={isOpen}
+                  onClick={() => setOpen(isOpen ? -1 : i)}
+                >
+                  <span>{faq.q}</span>
+                  <span className="m-faq-icon" aria-hidden="true">{isOpen ? "−" : "+"}</span>
+                </button>
+                {isOpen && <p className="m-faq-a">{faq.a}</p>}
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

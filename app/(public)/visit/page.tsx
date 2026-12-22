@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ButtonLink, Container, PageHeader, SectionTitle } from "@/components/ui";
+import { ButtonLink, Container, ImagePlaceholder, PageHeader, SectionTitle } from "@/components/ui";
 import { site } from "@/lib/content";
 
 export const metadata: Metadata = { title: "Plan a Visit" };
@@ -15,8 +15,9 @@ export default function VisitPage() {
       <section className="section section-light">
         <Container>
           <div className="split">
-            <div className="split-image" style={{ backgroundImage: "url('/images/service-3.jpg')" }}>
-              <div className="split-image-caption">You're Welcome Here</div>
+            <div>
+              <ImagePlaceholder label="Visit image placeholder" aspect="4 / 5" />
+              <div className="split-image-caption" style={{ position: "static", maxWidth: "100%" }}>You\'re Welcome Here</div>
             </div>
             <div className="split-content">
               <SectionTitle subtitle="what to expect" title="A Welcoming Conversation" />

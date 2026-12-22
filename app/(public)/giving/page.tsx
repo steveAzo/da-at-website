@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { DonationForm } from "@/components/donation-form";
-import { Container, PageHeader, SectionTitle } from "@/components/ui";
+import { Container, ImagePlaceholder, PageHeader, SectionTitle } from "@/components/ui";
 import { causes } from "@/lib/content";
 
 export const metadata: Metadata = { title: "Giving" };
@@ -21,8 +21,7 @@ export default function GivingPage() {
             {causes.map((c) => (
               <article className="cause-card" key={c.title}>
                 <div className="card-image" style={{ marginBottom: 22 }}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={c.image} alt={c.title} />
+                  <ImagePlaceholder label="Giving image placeholder" aspect="4 / 3" />
                 </div>
                 <h3 className="card-title" style={{ fontSize: 21 }}>{c.title}</h3>
                 <p style={{ fontSize: 15, marginTop: 12 }}>{c.body}</p>

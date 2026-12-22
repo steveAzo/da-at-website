@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ButtonLink, Container, PageHeader, SectionTitle } from "@/components/ui";
+import { ButtonLink, Container, PageHeader, SectionTitle , ImagePlaceholder} from "@/components/ui";
 import { focusAreas } from "@/lib/content";
 
 export const metadata: Metadata = { title: "Our Mission" };
@@ -15,8 +15,9 @@ export default function MissionPage() {
       <section className="section section-light">
         <Container>
           <div className="split">
-            <div className="split-image" style={{ backgroundImage: "url('/images/faith.jpg')" }}>
-              <div className="split-image-caption">Rooted in Faith, Open to Questions</div>
+            <div>
+              <ImagePlaceholder label="Mission image placeholder" aspect="4 / 5" />
+              <div className="split-image-caption" style={{ position: "static", maxWidth: "100%" }}>Rooted in Faith, Open to Questions</div>
             </div>
             <div className="split-content">
               <SectionTitle subtitle="what we believe" title="Conviction and Curiosity Belong Together" />

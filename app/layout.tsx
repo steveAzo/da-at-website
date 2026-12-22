@@ -27,7 +27,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${nunito.variable} ${kumbh.variable}`}>
-      <body>{children}</body>
+      <body id="top">{children}</body>
     </html>
   );
 }

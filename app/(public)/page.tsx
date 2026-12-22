@@ -1,170 +1,211 @@
 import Link from "next/link";
-import { Arrow, ButtonLink, Container, SectionTitle } from "@/components/ui";
-import { AudioSection, Hero, Testimonials, VideoCta } from "@/components/home-interactive";
-import { events, offerings, posts, site } from "@/lib/content";
+import { Arrow, ButtonLink, Container, ImagePlaceholder } from "@/components/ui";
+import { FaqSection, Hero, Testimonials, VideoCta } from "@/components/home-interactive";
+import { events, focusAreas, offerings, posts, site, stats } from "@/lib/content";
+
+const steps = [
+  {
+    num: "01",
+    title: "Join the community",
+    body: "Sign up and become part of Da'at Elohim. It only takes a moment to get started.",
+  },
+  {
+    num: "02",
+    title: "Connect and learn",
+    body: "Take part in weekly discussions, programmes and conversations that challenge and inspire you.",
+  },
+  {
+    num: "03",
+    title: "Grow with purpose",
+    body: "Build your faith, knowledge and leadership through guided learning and real community.",
+  },
+  {
+    num: "04",
+    title: "Serve and lead",
+    body: "Put what you learn into action through service, leadership and impact in your community.",
+  },
+];
 
 export default function HomePage() {
   return (
     <>
-      {/* 1 — Hero slider */}
       <Hero />
 
-      {/* 2 — Short white spacer, as on the reference */}
-      <div style={{ height: 50, background: "#fff" }} />
-
-      {/* 3 — Faith & learning split */}
-      <section className="section-light bible-bg">
-        <Container>
-          <div className="split">
-            <div className="split-image" style={{ backgroundImage: "url('/images/faith.jpg')" }}>
-              <div className="split-image-caption">Praying and Learning His Holy Word</div>
-            </div>
-            <div className="split-content">
-              <SectionTitle subtitle="our community" title="Faith and Learning Are Inseparable" />
-              <p className="lead">
-                {site.description}
-              </p>
-              <p>
-                Our weekly conversations bring religious, academic, social and developmental questions into the open,
-                guided by thoughtful contributors and shared with the whole community.
-              </p>
-              <ButtonLink href="/about">About Us</ButtonLink>
-            </div>
-          </div>
-        </Container>
-      </section>
-
-      {/* 4 — White spacer */}
-      <div style={{ height: 50, background: "#fff" }} />
-
-      {/* 5 — What we do / services */}
-      <section className="section section-sand" style={{ backgroundImage: "url('/images/stroke-2.png')", backgroundPosition: "center", backgroundSize: "cover" }}>
-        <Container>
-          <SectionTitle
-            center
-            subtitle="about us"
-            title="Every Generation Discovers Its Place in the Mission"
-          />
-          <div style={{ height: 42 }} />
-          <div className="card-grid">
-            {offerings.map((o) => (
-              <Link href={o.href} key={o.title} className="card">
-                <div className="card-image">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={o.image} alt={o.title} />
-                  <div className="mask" />
-                </div>
-                <div className="card-body">
-                  <h3 className="card-title">{o.title}</h3>
-                  <p style={{ marginTop: 12, fontSize: 15 }}>{o.body}</p>
-                </div>
-              </Link>
+      {/* Partner / trust strip */}
+      <section className="m-partners">
+        <div className="wrap m-partners-inner">
+          <p className="m-partners-label">A community built on faith, knowledge &amp; service</p>
+          <div className="m-partners-logos" aria-label="Community pillars">
+            {["Faith", "Scholarship", "Leadership", "Service", "Community"].map((name) => (
+              <span className="m-partner-pill" key={name}>{name}</span>
             ))}
           </div>
-          <div style={{ height: 50 }} />
-          <div style={{ textAlign: "center" }}>
-            <ButtonLink href="/programmes" variant="simple">
-              more services <Arrow />
-            </ButtonLink>
-          </div>
-        </Container>
+        </div>
       </section>
 
-      {/* 6 — Video */}
+      {/* About */}
+      <section className="section section-light">
+        <div className="wrap m-about-grid">
+          <div className="m-about-media">
+            <p className="m-eyebrow">About us</p>
+            <h2 className="section-title">A community committed to growth that matters.</h2>
+            <p className="lead" style={{ marginTop: 22 }}>
+              {site.description} We bring religious, academic, social and developmental questions into the open &mdash; guided by thoughtful contributors and shared with the whole community.
+            </p>
+            <ButtonLink href="/about" style={{ marginTop: 10 }}>More about us</ButtonLink>
+
+            <div className="m-about-info">
+              <div className="m-about-info-item">
+                <span className="m-about-info-label">Location</span>
+                <span className="m-about-info-value">{site.location}</span>
+              </div>
+              <div className="m-about-info-item">
+                <span className="m-about-info-label">Email</span>
+                <a className="m-about-info-value" href={`mailto:${site.email}`}>{site.email}</a>
+              </div>
+              <div className="m-about-info-item">
+                <span className="m-about-info-label">Phone</span>
+                <a className="m-about-info-value" href={`tel:${site.phone.replace(/\s/g, "")}`}>{site.phone}</a>
+              </div>
+            </div>
+          </div>
+
+          <div className="m-about-visual">
+            <ImagePlaceholder label="About image placeholder" aspect="4 / 5" />
+            <div className="m-about-note">
+              <p className="m-about-note-value">Since day one</p>
+              <p className="m-about-note-text">Growing from a WhatsApp community into an organisation with real programmes and impact.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Services / focus areas */}
+      <section className="section section-sand">
+        <div className="wrap">
+          <div className="m-section-head m-section-head-row">
+            <div>
+              <p className="m-eyebrow">What we do</p>
+              <h2 className="section-title">Programmes and spaces for every kind of growth.</h2>
+            </div>
+            <p className="lead" style={{ maxWidth: 420 }}>
+              From weekly discussions to leadership training, there is a place for you here.
+            </p>
+          </div>
+
+          <div className="m-services-grid">
+            {offerings.map((o, i) => (
+              <Link href={o.href} key={o.title} className="m-service-card">
+                <span className="m-service-num">0{i + 1}.</span>
+                <h3 className="m-service-title">{o.title}</h3>
+                <p className="m-service-body">{o.body}</p>
+                <span className="m-service-link">Learn more <Arrow /></span>
+              </Link>
+            ))}
+            {focusAreas.slice(0, 3).map((f, i) => (
+              <div key={f.title} className="m-service-card">
+                <span className="m-service-num">0{i + 4}.</span>
+                <h3 className="m-service-title">{f.title}</h3>
+                <p className="m-service-body">{f.body}</p>
+                <span className="m-service-link">Core focus</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="m-cta-band">
+        <div className="wrap m-cta-band-inner">
+          <div>
+            <p className="m-eyebrow m-eyebrow-light">Get started</p>
+            <h2 className="section-title" style={{ color: "#fff" }}>Ready to take the next step in your growth?</h2>
+            <p className="lead" style={{ color: "rgba(255,255,255,.72)", marginTop: 18, maxWidth: 620 }}>
+              Join a community that is serious about faith, learning, leadership and service.
+            </p>
+          </div>
+          <div className="m-cta-actions">
+            <Link href="/join" className="btn btn-gold">Join the community</Link>
+            <Link href="/programmes" className="btn btn-outline-light">Explore programmes</Link>
+          </div>
+        </div>
+      </section>
+
+      {/* How it works */}
+      <section className="section section-light">
+        <div className="wrap">
+          <div className="m-section-head center">
+            <p className="m-eyebrow">How it works</p>
+            <h2 className="section-title">Your path to growth, made simple.</h2>
+            <p className="lead" style={{ margin: "20px auto 0" }}>
+              Becoming part of Da&apos;at Elohim is easy. Here&apos;s how to get started.
+            </p>
+          </div>
+
+          <div className="m-steps-grid">
+            {steps.map((step) => (
+              <div className="m-step" key={step.num}>
+                <ImagePlaceholder label={`Step ${step.num} image placeholder`} aspect="4 / 3" className="m-step-media" />
+                <div className="m-step-body">
+                  <span className="m-step-num">({step.num})</span>
+                  <h3 className="m-step-title">{step.title}</h3>
+                  <p className="m-step-text">{step.body}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <VideoCta />
 
-      {/* 7 — Events */}
-      <section className="section section-light">
-        <Container>
-          <div className="events-head">
-            <div>
-              <SectionTitle subtitle="calendar" title="Our Gatherings" />
-            </div>
-            <p style={{ maxWidth: 420 }}>
-              From weekly discussions to leadership cohorts and service days, there is always a way to take part.
-              Everyone is welcome.
-            </p>
-            <div style={{ justifySelf: "end" }}>
-              <ButtonLink href="/events" variant="simple">
-                View More <Arrow />
-              </ButtonLink>
-            </div>
-          </div>
-          <div style={{ height: 60 }} />
-          <div className="events-layout">
-            <div className="church-figure" role="img" aria-label="Community illustration" />
-            <div>
-              {events.slice(0, 3).map((e) => (
-                <div className="event-row" key={e.title}>
-                  <div className="event-date">
-                    <div className="day">{e.day}</div>
-                    <div className="month">{e.month}</div>
-                  </div>
-                  <div className="event-info">
-                    <h4>{e.title}</h4>
-                    <p>{e.time} · {e.place}</p>
-                  </div>
-                  <Link href="/events" className="btn btn-simple" aria-label={`View ${e.title}`}>
-                    <Arrow />
-                  </Link>
-                </div>
-              ))}
-            </div>
-          </div>
-        </Container>
-      </section>
-
-      {/* 8 — Worship / audio */}
-      <AudioSection />
-
-      {/* 9 — Testimonials */}
       <Testimonials />
 
-      {/* 10 — Join call to action */}
-      <section className="section section-dark" style={{ textAlign: "center" }}>
-        <Container>
-          <div style={{ maxWidth: 900, margin: "0 auto" }}>
-            <h2 className="section-title section-title-lg" style={{ color: "#fff" }}>
-              Find Out How, Where and When We Gather. We Hope to See You Soon!
-            </h2>
-            <div style={{ height: 36 }} />
-            <ButtonLink href="/join" variant="outline-light" className="btn-lg">
-              Join group
-            </ButtonLink>
-          </div>
-        </Container>
+      {/* Stats */}
+      <section className="m-stats-band">
+        <div className="wrap m-stats-grid">
+          {[
+            { value: "3+", label: "Community groups", note: "Active spaces for conversation and growth." },
+            { value: "1,000+", label: "Channel followers", note: "People following the Da'at Elohim journey." },
+            { value: "1 month", label: "Leadership cohort", note: "An intensive programme for emerging leaders." },
+            { value: "Weekly", label: "Discussions", note: "Consistent gatherings that keep us growing." },
+          ].map((s) => (
+            <div className="m-stat-card" key={s.label}>
+              <p className="m-stat-card-value">{s.value}</p>
+              <p className="m-stat-card-label">{s.label}</p>
+              <p className="m-stat-card-note">{s.note}</p>
+            </div>
+          ))}
+        </div>
       </section>
 
-      {/* 11 — Journal */}
-      <section className="section section-sand" style={{ backgroundImage: "url('/images/bird.png')", backgroundRepeat: "no-repeat", backgroundPosition: "left 8% center", backgroundSize: "10% auto" }}>
-        <Container>
-          <SectionTitle center subtitle="from our journal" title="Life in the Community" />
-          <div style={{ height: 42 }} />
-          <div className="card-grid card-grid-4">
-            {posts.slice(0, 4).map((p) => (
-              <Link href={`/journal/${p.slug}`} key={p.slug} className="card">
-                <div className="card-image">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={p.image} alt={p.title} />
-                  <div className="mask" />
-                </div>
-                <div className="card-body">
-                  <span className="card-cat">{p.category}</span>
-                  <h3 className="card-title">{p.title}</h3>
-                  <div className="card-meta">
-                    <span>{p.date}</span>
-                  </div>
+      {/* Journal / blog */}
+      <section className="section section-sand">
+        <div className="wrap">
+          <div className="m-section-head m-section-head-row">
+            <div>
+              <p className="m-eyebrow">Journal &amp; insights</p>
+              <h2 className="section-title">Reflections for a life of purpose.</h2>
+            </div>
+            <ButtonLink href="/journal" variant="simple">More posts <Arrow /></ButtonLink>
+          </div>
+
+          <div className="m-blog-grid">
+            {posts.slice(0, 3).map((p) => (
+              <Link href={`/journal/${p.slug}`} key={p.slug} className="m-blog-card">
+                <ImagePlaceholder label="Article image placeholder" aspect="4 / 3" className="m-blog-media" />
+                <div className="m-blog-body">
+                  <p className="m-blog-meta">{p.category} &middot; {p.date}</p>
+                  <h3 className="m-blog-title">{p.title}</h3>
+                  <p className="m-blog-excerpt">{p.excerpt}</p>
                 </div>
               </Link>
             ))}
           </div>
-          <div style={{ height: 50, textAlign: "center" }}>
-            <ButtonLink href="/journal" variant="simple">
-              view all articles <Arrow />
-            </ButtonLink>
-          </div>
-        </Container>
+        </div>
       </section>
+
+      <FaqSection />
     </>
   );
 }

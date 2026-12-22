@@ -1,6 +1,6 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Link from "next/link";
-import { Arrow, ButtonLink, Container, PageHeader, SectionTitle } from "@/components/ui";
+import { Arrow, ButtonLink, Container, PageHeader, SectionTitle , ImagePlaceholder} from "@/components/ui";
 import { focusAreas, stats, story } from "@/lib/content";
 
 export const metadata: Metadata = { title: "Who We Are" };
@@ -17,8 +17,9 @@ export default function AboutPage() {
       <section className="section section-light">
         <Container>
           <div className="split">
-            <div className="split-image" style={{ backgroundImage: "url('/images/faith.jpg')" }}>
-              <div className="split-image-caption">Gathering to Learn Together</div>
+            <div>
+              <ImagePlaceholder label="About image placeholder" aspect="4 / 5" />
+              <div className="split-image-caption" style={{ position: "static", maxWidth: "100%" }}>Gathering to Learn Together</div>
             </div>
             <div className="split-content">
               <SectionTitle subtitle="our story" title="How It All Began" />
@@ -62,7 +63,7 @@ export default function AboutPage() {
 
       <section className="section section-dark" style={{ textAlign: "center" }}>
         <Container>
-          <SectionTitle subtitle="our name" title={<>“Da'at Elohim” — the knowledge of God.</>} light center />
+          <SectionTitle subtitle="our name" title={<>â€œDa'at Elohimâ€ â€” the knowledge of God.</>} light center />
           <p className="lead" style={{ margin: "24px auto 32px" }}>
             It names what we pursue together: understanding that shapes how we think, how we live and how we lead.
           </p>

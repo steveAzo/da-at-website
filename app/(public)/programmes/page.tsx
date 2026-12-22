@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ButtonLink, Container, PageHeader, SectionTitle } from "@/components/ui";
+import { ButtonLink, Container, PageHeader, SectionTitle , ImagePlaceholder} from "@/components/ui";
 
 export const metadata: Metadata = { title: "Programmes" };
 
@@ -23,8 +23,9 @@ export default function ProgrammesPage() {
       <section className="section section-light" id="leadership" style={{ scrollMarginTop: 90 }}>
         <Container>
           <div className="split">
-            <div className="split-image" style={{ backgroundImage: "url('/images/service-2.jpg')" }}>
-              <div className="split-image-caption">Leadership Training Programme</div>
+            <div>
+              <ImagePlaceholder label="Programme image placeholder" aspect="4 / 5" />
+              <div className="split-image-caption" style={{ position: "static", maxWidth: "100%" }}>Leadership Training Programme</div>
             </div>
             <div className="split-content">
               <SectionTitle subtitle="flagship programme" title="Leadership Training Programme" />
@@ -63,8 +64,9 @@ export default function ProgrammesPage() {
                 ))}
               </div>
             </div>
-            <div className="split-image" style={{ backgroundImage: "url('/images/service-1.jpg')" }}>
-              <div className="split-image-caption">A Conversation Worth Having</div>
+            <div>
+              <ImagePlaceholder label="Programme image placeholder" aspect="4 / 5" />
+              <div className="split-image-caption" style={{ position: "static", maxWidth: "100%" }}>A Conversation Worth Having</div>
             </div>
           </div>
         </Container>

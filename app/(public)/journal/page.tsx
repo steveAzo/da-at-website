@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Container, PageHeader, SectionTitle } from "@/components/ui";
+import { Container, ImagePlaceholder, PageHeader, SectionTitle } from "@/components/ui";
 import { posts } from "@/lib/content";
 
 export const metadata: Metadata = { title: "Journal" };
@@ -21,9 +21,7 @@ export default function JournalPage() {
             {posts.map((p) => (
               <Link href={`/journal/${p.slug}`} key={p.slug} className="card">
                 <div className="card-image">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={p.image} alt={p.title} />
-                  <div className="mask" />
+                  <ImagePlaceholder label="Article image placeholder" aspect="4 / 3" />
                 </div>
                 <div className="card-body">
                   <span className="card-cat">{p.category}</span>

@@ -1,63 +1,84 @@
 import Link from "next/link";
 import { site } from "@/lib/content";
-import { Socials } from "./ui";
 
-// Evaluated at build time and cached; each deploy refreshes the year.
 async function CurrentYear() {
   "use cache";
   return <>{new Date().getFullYear()}</>;
 }
 
+const navigateLinks = [
+  { label: "About", href: "/about" },
+  { label: "Programmes", href: "/programmes" },
+  { label: "Journal", href: "/journal" },
+  { label: "Events", href: "/events" },
+  { label: "Giving", href: "/giving" },
+  { label: "Contact", href: "/contact" },
+];
+
+const exploreLinks = [
+  { label: "Join the community", href: "/join" },
+  { label: "Member portal", href: "/portal" },
+  { label: "FAQs", href: "/faqs" },
+  { label: "Leadership", href: "/leadership" },
+];
+
 export function SiteFooter() {
   return (
     <footer className="site-footer">
       <div className="wrap footer-main">
-        <div className="footer-grid">
-          <div>
-            <h2>Welcome to Our Community!</h2>
-            <p style={{ maxWidth: 360 }}>
-              A place to grow in faith, knowledge and leadership — and to serve the communities we belong to.
-            </p>
-          </div>
-          <div>
-            <h6>Address</h6>
-            <p>
-              {site.address.map((line) => (
-                <span key={line} style={{ display: "block" }}>
-                  {line}
-                </span>
-              ))}
-            </p>
-            <Socials />
-          </div>
-          <div>
-            <h6>Say Hello</h6>
-            <p>
-              <a href={`mailto:${site.email}`} style={{ borderBottom: "1px solid rgba(255,255,255,.3)" }}>
-                {site.email}
-              </a>
-            </p>
-            <p style={{ marginTop: 18 }}>
-              <a href={`tel:${site.phone.replace(/\s/g, "")}`}>{site.phone}</a>
-            </p>
-          </div>
+        <div className="footer-brand-block">
+          <Link className="footer-brand" href="/" aria-label={`${site.name} home`}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/newlogo.png" alt={site.name} />
+          </Link>
+          <h2 className="footer-brand-name">{site.name}</h2>
+          <p className="footer-tagline">{site.tagline}</p>
         </div>
-      </div>
 
-      <div className="wrap">
-        <div className="footer-divider" />
+        <nav className="footer-nav" aria-label="Footer menu">
+          <div className="footer-link-group">
+            <h3 className="footer-heading">Navigate</h3>
+            <div className="footer-links">
+              {navigateLinks.map((link) => (
+                <Link key={link.label} href={link.href}>
+                  {link.label}
+                </Link>
+              ))}
+            </div>
+          </div>
+
+          <div className="footer-link-group">
+            <h3 className="footer-heading">Explore</h3>
+            <div className="footer-links">
+              {exploreLinks.map((link) => (
+                <Link key={link.label} href={link.href}>
+                  {link.label}
+                </Link>
+              ))}
+            </div>
+          </div>
+        </nav>
+
+        <div className="footer-connect">
+          <h3 className="footer-heading">Join the community</h3>
+          <p>Be part of a growing community learning, leading and serving together in Ghana and beyond.</p>
+          <Link className="btn footer-cta" href="/join">
+            Become a member
+          </Link>
+        </div>
       </div>
 
       <div className="wrap footer-bottom">
-        <nav aria-label="Footer navigation">
-          <Link href="/journal">Journal</Link>
-          <Link href="/giving">Giving</Link>
-          <Link href="/contact">Contacts</Link>
-          <Link href="/privacy">Privacy</Link>
-        </nav>
-        <div>
-          {site.name} © <CurrentYear />. All Rights Reserved.
-        </div>
+        <p className="copyright">&copy; <CurrentYear /> {site.name}. All rights reserved.</p>
+        <a className="footer-powered" href="https://tattahtech.com" target="_blank" rel="noreferrer" aria-label="Powered by Tattah Technologies">
+          <span>Powered by</span>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/tattah-tech-logo.png" alt="Tattah Technologies" />
+        </a>
+        <Link className="footer-privacy" href="/privacy">Privacy notice</Link>
+        <a className="footer-back-to-top" href="#top">
+          Back to top <span aria-hidden="true">↑</span>
+        </a>
       </div>
     </footer>
   );
