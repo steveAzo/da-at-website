@@ -3,6 +3,9 @@ import { requireProfile } from "@/lib/auth";
 import { PortalNav } from "@/components/portal-nav";
 import { signOut } from "./actions";
 
+// requireProfile() reads the session at request time, so portal routes cannot be prerendered.
+export const instant = false;
+
 export default async function PortalLayout({ children }: { children: React.ReactNode }) {
   const profile = await requireProfile();
   const firstName = profile.fullName?.split(/\s+/)[0] || "Member";

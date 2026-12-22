@@ -5,6 +5,9 @@ import { LoginForm } from "./login-form";
 
 export const metadata: Metadata = { title: "Sign in" };
 
+// Reads searchParams at request time, so it cannot be prerendered with Cache Components.
+export const instant = false;
+
 export default async function LoginPage({
   searchParams,
 }: {
