@@ -61,7 +61,7 @@ export function SiteHeader() {
                 <path d="M15.5 15.5L21 21" />
               </svg>
             </button>
-            <Link href="/portal" style={{ fontFamily: "var(--font-kumbh), sans-serif", fontSize: 14, fontWeight: 700, color: "var(--ink)" }}>
+            <Link href="/portal" className="header-portal" style={{ fontFamily: "var(--font-kumbh), sans-serif", fontSize: 14, fontWeight: 700, color: "var(--ink)" }}>
               Portal
             </Link>
             <ButtonLink href="/giving" className="btn-sm">
