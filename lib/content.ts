@@ -135,7 +135,7 @@ export const posts: Post[] = [
     title: "The Lifeway from Ignorance to Loving God",
     category: "Faith",
     date: "April 18, 2026",
-    image: "/images/study-cafe.jpg",
+    image: "/images/portrait-woman.jpg",
     excerpt: "Knowledge changes us when it becomes love in action, not information we merely store.",
     body: [
       "The name Da'at Elohim means the knowledge of God. Yet knowledge in our tradition is never only information. It is a relationship that changes how we think, how we live and how we treat one another.",

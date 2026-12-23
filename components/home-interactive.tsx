@@ -92,7 +92,7 @@ export function VideoCta() {
           <Link href="/about" className="btn" style={{ marginTop: 10 }}>Discover our story</Link>
         </div>
         <div className="m-media-band-media" data-reveal style={revealDelay(1, 140)}>
-          <Photo src="/images/friends-laughing.jpg" alt="Friends sharing a laugh together" aspect="16 / 10" />
+          <Photo src="/images/study-cafe.jpg" alt="A member studying with a laptop in a cafe" aspect="16 / 10" />
         </div>
       </div>
     </section>
@@ -148,9 +148,30 @@ export function FaqSection() {
             A few common questions about Da&apos;at Elohim, our programmes and how to get involved.
           </p>
           <div className="m-faq-contact">
-            <div className="m-faq-figure">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/thinking-man-cutout.webp" alt="A community member reflecting on a question" loading="lazy" />
+            <div className="m-faq-figure" aria-hidden="true">
+              <svg className="m-faq-art" viewBox="0 0 480 360" fill="none">
+                <defs>
+                  <radialGradient id="faqGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stopColor="#e5b059" stopOpacity=".55" />
+                    <stop offset="100%" stopColor="#e5b059" stopOpacity="0" />
+                  </radialGradient>
+                  <linearGradient id="faqArc" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stopColor="#e5b059" stopOpacity=".85" />
+                    <stop offset="100%" stopColor="#0e3053" stopOpacity=".18" />
+                  </linearGradient>
+                </defs>
+                <circle cx="240" cy="180" r="160" fill="url(#faqGlow)" />
+                {[70, 100, 130, 160].map((r) => (
+                  <circle key={r} cx="240" cy="180" r={r} stroke="url(#faqArc)" strokeWidth="1.5" />
+                ))}
+                <g stroke="#0e3053" strokeOpacity=".1" strokeWidth="1.4" strokeLinecap="round">
+                  <path d="M0 300 C 80 275, 160 320, 240 298 S 400 275, 480 300" />
+                  <path d="M0 328 C 90 304, 170 348, 250 326 S 410 305, 480 328" />
+                </g>
+                <text x="240" y="232" textAnchor="middle" fontSize="168" fontWeight="700" fill="#0e3053" fontFamily="var(--font-kumbh), sans-serif">?</text>
+                <path d="M372 96l6 16 16 6-16 6-6 16-6-16-16-6 16-6z" fill="#e5b059" />
+                <path d="M120 242l4 11 11 4-11 4-4 11-4-11-11-4 11-4z" fill="#e5b059" opacity=".85" />
+              </svg>
             </div>
             <div className="m-faq-contact-card">
               <h3>Still have questions?</h3>
