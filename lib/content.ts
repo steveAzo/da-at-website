@@ -148,42 +148,6 @@ export const posts: Post[] = [
       "We pursue understanding so that our faith becomes more honest, our service more effective and our leadership more humble. The journey from not knowing to loving is the journey of a lifetime.",
     ],
   },
-  {
-    slug: "how-prayer-and-reflection-help-us-overcome",
-    title: "How Prayer and Reflection Help Us Overcome",
-    category: "Spirituality",
-    date: "April 12, 2026",
-    image: "/images/post-6.jpg",
-    excerpt: "Quiet habits of the heart can carry us through the noisiest seasons of life.",
-    body: [
-      "In a busy city, silence is a discipline. Members of our community speak honestly about the pressures of work, study and family, and about the practices that keep them steady.",
-      "Prayer and reflection do not remove difficulty. They give us a way to meet it with clarity, to ask for help and to notice the grace that was there all along.",
-    ],
-  },
-  {
-    slug: "in-community-we-learn-to-give-and-receive",
-    title: "In Community We Learn to Give and Receive",
-    category: "Community",
-    date: "April 4, 2026",
-    image: "/images/post-7.jpg",
-    excerpt: "The most valuable things we share are not things at all.",
-    body: [
-      "A community is measured by what its members are willing to give (time, attention, encouragement) and by how gracefully they receive the same from others.",
-      "Our weekly discussions are built on that exchange. Someone asks, someone listens, someone offers a perspective, and everyone leaves with a little more than they came with.",
-    ],
-  },
-  {
-    slug: "a-living-example-of-hope-and-faithfulness",
-    title: "A Living Example of Hope and Faithfulness",
-    category: "Testimony",
-    date: "March 28, 2026",
-    image: "/images/post-8.jpg",
-    excerpt: "One member's journey through study, service and leadership.",
-    body: [
-      "When she first joined a weekly discussion, she came mostly to listen. A few months later she was facilitating a session of her own, and today she mentors new members in our leadership cohort.",
-      "Her story is one of many. It reminds us that growth is gradual, that community makes room for each stage, and that hope is often passed from one person to another.",
-    ],
-  },
 ];
 
 export const testimonials = [
