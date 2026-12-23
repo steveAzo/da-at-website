@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ButtonLink, Container, PageHeader, SectionTitle , ImagePlaceholder} from "@/components/ui";
+import { ButtonLink, Container, PageHeader, Photo, revealDelay, SectionTitle } from "@/components/ui";
 import { focusAreas } from "@/lib/content";
 
 export const metadata: Metadata = { title: "Our Mission" };
@@ -15,11 +15,10 @@ export default function MissionPage() {
       <section className="section section-light">
         <Container>
           <div className="split">
-            <div>
-              <ImagePlaceholder label="Mission image placeholder" aspect="4 / 5" />
-              <div className="split-image-caption" style={{ position: "static", maxWidth: "100%" }}>Rooted in Faith, Open to Questions</div>
+            <div data-reveal>
+              <Photo src="/images/thinking-man.jpg" alt="A member deep in thought" aspect="4 / 5" />
             </div>
-            <div className="split-content">
+            <div className="split-content" data-reveal style={revealDelay(1, 140)}>
               <SectionTitle subtitle="what we believe" title="Conviction and Curiosity Belong Together" />
               <p>
                 Faith is not the end of thinking. It is the beginning of a deeper kind of learning. We create room
@@ -39,7 +38,7 @@ export default function MissionPage() {
           <div style={{ height: 44 }} />
           <div className="card-grid card-grid-4">
             {focusAreas.map((f, i) => (
-              <div className="cause-card" key={f.title}>
+              <div className="cause-card" key={f.title} data-reveal style={revealDelay(i, 100)}>
                 <span className="card-cat">0{i + 1}</span>
                 <h3 className="card-title" style={{ marginTop: 12 }}>{f.title}</h3>
                 <p style={{ marginTop: 12, fontSize: 15 }}>{f.body}</p>

@@ -27,7 +27,12 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${nunito.variable} ${kumbh.variable}`}>
-      <body id="top">{children}</body>
+      <body id="top">
+        <script
+          dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('has-reveal')" }}
+        />
+        {children}
+      </body>
     </html>
   );
 }

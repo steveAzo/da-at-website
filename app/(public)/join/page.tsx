@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { RegistrationForm } from "@/components/registration-form";
-import { Container, PageHeader } from "@/components/ui";
+import { Container, PageHeader, revealDelay } from "@/components/ui";
 
 export const metadata: Metadata = { title: "Join the Community" };
 
@@ -22,7 +22,7 @@ export default function JoinPage() {
       <section className="section section-light">
         <Container>
           <div className="split" style={{ alignItems: "start" }}>
-            <div>
+            <div data-reveal>
               <h3 style={{ fontSize: 26 }}>Why register?</h3>
               <ul style={{ listStyle: "none", padding: 0, margin: "28px 0 0" }}>
                 {benefits.map((b) => (
@@ -34,7 +34,7 @@ export default function JoinPage() {
               </ul>
               <p style={{ marginTop: 30, fontSize: 14 }}>It takes under three minutes.</p>
             </div>
-            <div className="form-card">
+            <div className="form-card" data-reveal style={revealDelay(1, 140)}>
               <RegistrationForm />
             </div>
           </div>

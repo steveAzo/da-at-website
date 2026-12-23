@@ -89,7 +89,7 @@ export function SiteHeader() {
         aria-hidden={!searchOpen}
       >
         <button type="button" className="search-close" aria-label="Close search" onClick={() => setSearchOpen(false)}>
-          Ã×
+          ×
         </button>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/newlogo.png" alt={site.name} />
@@ -117,7 +117,7 @@ export function SiteHeader() {
                 <div style={{ paddingLeft: 18 }}>
                   {item.children.map((child) => (
                     <Link key={child.label} href={child.href} style={{ fontSize: 15, padding: "8px 0" }}>
-                      â€” {child.label}
+                      — {child.label}
                     </Link>
                   ))}
                 </div>

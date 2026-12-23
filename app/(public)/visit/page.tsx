@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ButtonLink, Container, ImagePlaceholder, PageHeader, SectionTitle } from "@/components/ui";
+import { ButtonLink, Container, PageHeader, Photo, revealDelay, SectionTitle } from "@/components/ui";
 import { site } from "@/lib/content";
 
 export const metadata: Metadata = { title: "Plan a Visit" };
@@ -15,11 +15,10 @@ export default function VisitPage() {
       <section className="section section-light">
         <Container>
           <div className="split">
-            <div>
-              <ImagePlaceholder label="Visit image placeholder" aspect="4 / 5" />
-              <div className="split-image-caption" style={{ position: "static", maxWidth: "100%" }}>You\'re Welcome Here</div>
+            <div data-reveal>
+              <Photo src="/images/community-friends.jpg" alt="Friends greeting one another warmly" aspect="4 / 5" />
             </div>
-            <div className="split-content">
+            <div className="split-content" data-reveal style={revealDelay(1, 140)}>
               <SectionTitle subtitle="what to expect" title="A Welcoming Conversation" />
               <p>
                 Come as you are. A typical gathering begins with a welcome, moves into a short contribution and then

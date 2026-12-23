@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ButtonLink, Container, PageHeader, SectionTitle , ImagePlaceholder} from "@/components/ui";
+import { ButtonLink, Container, PageHeader, revealDelay, SectionTitle } from "@/components/ui";
 import { events } from "@/lib/content";
 
 export const metadata: Metadata = { title: "Events" };
@@ -17,10 +17,11 @@ export default function EventsPage() {
           <SectionTitle subtitle="upcoming" title="What's Coming Up" />
           <div style={{ height: 44 }} />
           <div className="card-grid card-grid-2">
-            {events.map((e) => (
-              <article className="card" key={e.title}>
+            {events.map((e, i) => (
+              <article className="card" key={e.title} data-reveal style={revealDelay(i, 110)}>
                 <div className="card-image">
-                  <ImagePlaceholder label="Event image placeholder" aspect="4 / 3" />
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={e.image} alt={e.title} loading="lazy" />
                 </div>
                 <div className="card-body" style={{ display: "flex", gap: 22, alignItems: "flex-start" }}>
                   <div className="event-date" style={{ minWidth: 66, paddingRight: 18 }}>
@@ -40,11 +41,13 @@ export default function EventsPage() {
       </section>
       <section className="section section-dark" style={{ textAlign: "center" }}>
         <Container>
-          <h2 className="section-title" style={{ color: "#fff" }}>Never miss a gathering.</h2>
-          <p className="lead" style={{ margin: "20px auto 30px" }}>
-            Join the community to hear first about new engagements and how to take part.
-          </p>
-          <ButtonLink href="/join" variant="gold">Join the community</ButtonLink>
+          <div data-reveal>
+            <h2 className="section-title" style={{ color: "#fff" }}>Never miss a gathering.</h2>
+            <p className="lead" style={{ margin: "20px auto 30px" }}>
+              Join the community to hear first about new engagements and how to take part.
+            </p>
+            <ButtonLink href="/join" variant="gold">Join the community</ButtonLink>
+          </div>
         </Container>
       </section>
     </>

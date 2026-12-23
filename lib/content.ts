@@ -62,19 +62,19 @@ export const focusAreas = [
 export const offerings = [
   {
     title: "Weekly Discussions",
-    image: "/images/service-1.jpg",
+    image: "/images/young-friends.jpg",
     body: "Conversations on faith, learning and life, open to every member of the community.",
     href: "/programmes#discussions",
   },
   {
     title: "Leadership Training",
-    image: "/images/service-2.jpg",
+    image: "/images/leadership-notes.jpg",
     body: "A cohort-based journey that equips a new generation to lead with conviction.",
     href: "/programmes#leadership",
   },
   {
     title: "Community & Service",
-    image: "/images/service-3.jpg",
+    image: "/images/friends-laughing.jpg",
     body: "Engagements and initiatives that turn what we learn into service to others.",
     href: "/join",
   },
@@ -100,10 +100,10 @@ export const interests = [
 ] as const;
 
 export const events = [
-  { day: "07", month: "Jan", title: "Weekly Discussion: Faith in Public Life", time: "6:30 PM", place: "Online · WhatsApp & Channel", image: "/images/service-1.jpg", body: "We open the year with a conversation on how conviction shapes public life, policy and the way we show up in our communities." },
-  { day: "21", month: "Jan", title: "Leadership Cohort: Orientation", time: "10:00 AM", place: "Accra & Online", image: "/images/service-2.jpg", body: "New members of the leadership cohort meet for the first time, set intentions and begin the journey together." },
-  { day: "11", month: "Feb", title: "Scholarship & Society Talk", time: "5:00 PM", place: "Online", image: "/images/service-3.jpg", body: "A guest speaker explores what it means to pursue excellent scholarship while remaining rooted in service." },
-  { day: "04", month: "Mar", title: "Community Service Day", time: "9:00 AM", place: "Accra", image: "/images/post-8.jpg", body: "A day of practical service as we put our conversations into action in the neighbourhoods we call home." },
+  { day: "07", month: "Jan", title: "Weekly Discussion: Faith in Public Life", time: "6:30 PM", place: "Online · WhatsApp & Channel", image: "/images/young-friends.jpg", body: "We open the year with a conversation on how conviction shapes public life, policy and the way we show up in our communities." },
+  { day: "21", month: "Jan", title: "Leadership Cohort: Orientation", time: "10:00 AM", place: "Accra & Online", image: "/images/leadership-notes.jpg", body: "New members of the leadership cohort meet for the first time, set intentions and begin the journey together." },
+  { day: "11", month: "Feb", title: "Scholarship & Society Talk", time: "5:00 PM", place: "Online", image: "/images/students-campus.jpg", body: "A guest speaker explores what it means to pursue excellent scholarship while remaining rooted in service." },
+  { day: "04", month: "Mar", title: "Community Service Day", time: "9:00 AM", place: "Accra", image: "/images/friends-laughing.jpg", body: "A day of practical service as we put our conversations into action in the neighbourhoods we call home." },
 ];
 
 export type Post = {
@@ -122,7 +122,7 @@ export const posts: Post[] = [
     title: "A Community Built on Questions",
     category: "Articles",
     date: "April 25, 2026",
-    image: "/images/post-4.jpg",
+    image: "/images/thinking-man.jpg",
     excerpt: "Why asking honest questions is one of the most faithful things a community can do.",
     body: [
       "Every strong community begins with a question. Ours began with a simple one: how do we grow together in faith, in knowledge and in the habits of leadership that our communities urgently need?",
@@ -135,7 +135,7 @@ export const posts: Post[] = [
     title: "The Lifeway from Ignorance to Loving God",
     category: "Faith",
     date: "April 18, 2026",
-    image: "/images/post-5.jpg",
+    image: "/images/study-cafe.jpg",
     excerpt: "Knowledge changes us when it becomes love in action, not information we merely store.",
     body: [
       "The name Da'at Elohim means the knowledge of God. Yet knowledge in our tradition is never only information. It is a relationship that changes how we think, how we live and how we treat one another.",
@@ -177,14 +177,14 @@ export const worship = {
 };
 
 export const causes = [
-  { title: "Equip a leader", raised: "72%", goal: "GH₵ 12,000", image: "/images/service-2.jpg", body: "Sponsor a place in our leadership training programme for a member who cannot afford it." },
-  { title: "Keep the conversations going", raised: "48%", goal: "GH₵ 8,000", image: "/images/service-1.jpg", body: "Help us host weekly discussions, guests and venues so the learning stays open to all." },
-  { title: "Serve our neighbourhoods", raised: "31%", goal: "GH₵ 20,000", image: "/images/service-3.jpg", body: "Support community service days led by members across Ghana." },
+  { title: "Equip a leader", raised: "72%", goal: "GH₵ 12,000", image: "/images/leadership-notes.jpg", body: "Sponsor a place in our leadership training programme for a member who cannot afford it." },
+  { title: "Keep the conversations going", raised: "48%", goal: "GH₵ 8,000", image: "/images/young-friends.jpg", body: "Help us host weekly discussions, guests and venues so the learning stays open to all." },
+  { title: "Serve our neighbourhoods", raised: "31%", goal: "GH₵ 20,000", image: "/images/community-friends.jpg", body: "Support community service days led by members across Ghana." },
 ];
 
-export const leaders = [
-  { name: "Daniel Osei", role: "Coordinator", initials: "DO" },
-  { name: "Ruth Adeyemi", role: "Programmes Lead", initials: "RA" },
+export const leaders: { name: string; role: string; initials: string; image?: string }[] = [
+  { name: "Daniel Osei", role: "Coordinator", initials: "DO", image: "/images/founder.jpg" },
+  { name: "Ruth Adeyemi", role: "Programmes Lead", initials: "RA", image: "/images/portrait-woman.jpg" },
   { name: "Samuel Boateng", role: "Community Lead", initials: "SB" },
   { name: "Grace Mensah", role: "Outreach Lead", initials: "GM" },
 ];

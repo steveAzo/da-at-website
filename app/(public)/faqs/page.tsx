@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { FaqList } from "@/components/faq";
-import { ButtonLink, Container, PageHeader, SectionTitle } from "@/components/ui";
+import { ButtonLink, Container, PageHeader, revealDelay, SectionTitle } from "@/components/ui";
 
 export const metadata: Metadata = { title: "FAQs" };
 
@@ -15,7 +15,7 @@ export default function FaqsPage() {
       <section className="section section-light">
         <Container>
           <div className="split" style={{ alignItems: "start" }}>
-            <div>
+            <div data-reveal>
               <SectionTitle subtitle="answers" title="Good Questions Welcome" />
               <p style={{ marginTop: 24 }}>
                 If your question isn't here, write to us. A real person will reply.
@@ -24,7 +24,9 @@ export default function FaqsPage() {
                 <ButtonLink href="/contact" variant="simple">Ask us anything →</ButtonLink>
               </div>
             </div>
-            <FaqList />
+            <div className="faq-list-wrap" data-reveal style={revealDelay(1, 140)}>
+              <FaqList />
+            </div>
           </div>
         </Container>
       </section>

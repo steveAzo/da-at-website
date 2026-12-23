@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ButtonLink, Container, PageHeader, SectionTitle , ImagePlaceholder} from "@/components/ui";
+import { ButtonLink, Container, PageHeader, Photo, revealDelay, SectionTitle } from "@/components/ui";
 
 export const metadata: Metadata = { title: "Programmes" };
 
@@ -23,11 +23,10 @@ export default function ProgrammesPage() {
       <section className="section section-light" id="leadership" style={{ scrollMarginTop: 90 }}>
         <Container>
           <div className="split">
-            <div>
-              <ImagePlaceholder label="Programme image placeholder" aspect="4 / 5" />
-              <div className="split-image-caption" style={{ position: "static", maxWidth: "100%" }}>Leadership Training Programme</div>
+            <div data-reveal>
+              <Photo src="/images/leadership-notes.jpg" alt="A notebook with leadership ideas and a cup of coffee" aspect="4 / 5" />
             </div>
-            <div className="split-content">
+            <div className="split-content" data-reveal style={revealDelay(1, 140)}>
               <SectionTitle subtitle="flagship programme" title="Leadership Training Programme" />
               <p>
                 An intensive, cohort-based programme that equips participants to lead with conviction and integrity.
@@ -52,7 +51,7 @@ export default function ProgrammesPage() {
       <section className="section section-sand" id="discussions" style={{ scrollMarginTop: 90 }}>
         <Container>
           <div className="split">
-            <div className="split-content">
+            <div className="split-content" data-reveal>
               <SectionTitle subtitle="every week" title="Weekly Discussions" />
               <p className="lead">
                 The heart of Da'at Elohim. Each week, members gather to discuss religious, academic, social and
@@ -64,9 +63,8 @@ export default function ProgrammesPage() {
                 ))}
               </div>
             </div>
-            <div>
-              <ImagePlaceholder label="Programme image placeholder" aspect="4 / 5" />
-              <div className="split-image-caption" style={{ position: "static", maxWidth: "100%" }}>A Conversation Worth Having</div>
+            <div data-reveal style={revealDelay(1, 140)}>
+              <Photo src="/images/young-friends.jpg" alt="Friends in conversation together" aspect="4 / 5" />
             </div>
           </div>
         </Container>
@@ -74,7 +72,7 @@ export default function ProgrammesPage() {
 
       <section className="section section-light" id="library" style={{ scrollMarginTop: 90 }}>
         <Container>
-          <div style={{ maxWidth: 760, margin: "0 auto", textAlign: "center" }}>
+          <div style={{ maxWidth: 760, margin: "0 auto", textAlign: "center" }} data-reveal>
             <SectionTitle center subtitle="coming soon" title="A Library of Past Sessions" />
             <p style={{ marginTop: 24 }}>
               We are building a home for recorded discussions, publications and training materials, so the knowledge

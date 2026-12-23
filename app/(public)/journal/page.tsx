@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Container, ImagePlaceholder, PageHeader, SectionTitle } from "@/components/ui";
+import { Container, PageHeader, revealDelay, SectionTitle } from "@/components/ui";
 import { posts } from "@/lib/content";
 
 export const metadata: Metadata = { title: "Journal" };
@@ -18,10 +18,11 @@ export default function JournalPage() {
           <SectionTitle subtitle="all articles" title="Recent Writing" />
           <div style={{ height: 44 }} />
           <div className="card-grid card-grid-4">
-            {posts.map((p) => (
-              <Link href={`/journal/${p.slug}`} key={p.slug} className="card">
+            {posts.map((p, i) => (
+              <Link href={`/journal/${p.slug}`} key={p.slug} className="card" data-reveal style={revealDelay(i, 110)}>
                 <div className="card-image">
-                  <ImagePlaceholder label="Article image placeholder" aspect="4 / 3" />
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={p.image} alt={p.title} loading="lazy" />
                 </div>
                 <div className="card-body">
                   <span className="card-cat">{p.category}</span>

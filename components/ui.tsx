@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { ComponentProps, ReactNode } from "react";
+import type { ComponentProps, CSSProperties, ReactNode } from "react";
 
 type Variant = "primary" | "dark" | "gold" | "outline" | "outline-light" | "simple";
 
@@ -106,25 +106,27 @@ export function Socials({ light = false }: { light?: boolean }) {
   );
 }
 
-export function ImagePlaceholder({
-  label = "Image placeholder",
-  className = "",
+export function Photo({
+  src,
+  alt,
   aspect = "4 / 3",
+  className = "",
+  priority = false,
 }: {
-  label?: string;
-  className?: string;
+  src: string;
+  alt: string;
   aspect?: string;
+  className?: string;
+  priority?: boolean;
 }) {
   return (
-    <div className={`img-placeholder ${className}`.trim()} style={{ aspectRatio: aspect }} role="img" aria-label={label}>
-      <div className="img-placeholder-inner">
-        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
-          <rect x="3" y="4" width="18" height="16" rx="2" />
-          <circle cx="8.5" cy="9" r="1.3" />
-          <path d="M21 16l-5.2-5.2a1 1 0 00-1.42 0L5 20" />
-        </svg>
-        <span>{label}</span>
-      </div>
+    <div className={`photo-frame ${className}`.trim()} style={{ aspectRatio: aspect }}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={src} alt={alt} loading={priority ? "eager" : "lazy"} decoding="async" />
     </div>
   );
+}
+
+export function revealDelay(index: number, step = 90): CSSProperties {
+  return { "--d": `${index * step}ms` } as CSSProperties;
 }
