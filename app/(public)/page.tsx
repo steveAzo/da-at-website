@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Arrow, ButtonLink, Container, ImagePlaceholder } from "@/components/ui";
 import { FaqSection, Hero, Testimonials, VideoCta } from "@/components/home-interactive";
-import { events, focusAreas, offerings, posts, site, stats } from "@/lib/content";
+import { events, focusAreas, offerings, posts, site } from "@/lib/content";
 
 const steps = [
   {
@@ -30,18 +30,6 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-
-      {/* Partner / trust strip */}
-      <section className="m-partners">
-        <div className="wrap m-partners-inner">
-          <p className="m-partners-label">A community built on faith, knowledge &amp; service</p>
-          <div className="m-partners-logos" aria-label="Community pillars">
-            {["Faith", "Scholarship", "Leadership", "Service", "Community"].map((name) => (
-              <span className="m-partner-pill" key={name}>{name}</span>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* About */}
       <section className="section section-light">

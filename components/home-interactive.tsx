@@ -2,16 +2,13 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { faqs, heroSlides, stats, testimonials } from "@/lib/content";
+import { faqs, testimonials } from "@/lib/content";
 import { ImagePlaceholder } from "./ui";
 
 export function Hero() {
-  const [active, setActive] = useState(0);
-  const slide = heroSlides[active];
-
   return (
     <section className="m-hero" aria-label="Introduction">
-      <div className="wrap m-hero-grid">
+      <div className="wrap">
         <div className="m-hero-copy">
           <h1 className="m-hero-title">
             Growing in <span>Faith</span>, Knowledge and Leadership.
@@ -23,49 +20,6 @@ export function Hero() {
             <Link href="/join" className="btn">Join the community</Link>
             <Link href="/about" className="btn btn-outline">Learn more</Link>
           </div>
-
-          <div className="m-hero-trust">
-            <div className="m-avatar-row" aria-hidden="true">
-              <span className="m-avatar">D</span>
-              <span className="m-avatar">E</span>
-              <span className="m-avatar">A</span>
-              <span className="m-avatar">+</span>
-            </div>
-            <p>Trusted by a growing community across Ghana</p>
-          </div>
-        </div>
-
-        <div className="m-hero-media">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/Joyful%20Friendship%20Portrait%20(1).png"
-            alt="Joyful friendship portrait"
-            className="m-hero-image"
-          />
-          <div className="m-hero-float">
-            <p className="m-hero-float-value">{stats[1].value}</p>
-            <p className="m-hero-float-label">{stats[1].label}</p>
-          </div>
-        </div>
-      </div>
-
-      <div className="wrap m-hero-stats">
-        {stats.map((s) => (
-          <div className="m-stat" key={s.label}>
-            <p className="m-stat-value">{s.value}</p>
-            <p className="m-stat-label">{s.label}</p>
-          </div>
-        ))}
-        <div className="m-hero-dots" aria-label="Hero slides">
-          {heroSlides.map((item, i) => (
-            <button
-              key={item.title}
-              type="button"
-              className={`hero-dot ${i === active ? "active" : ""}`}
-              aria-label={`Show slide ${i + 1}`}
-              onClick={() => setActive(i)}
-            />
-          ))}
         </div>
       </div>
     </section>

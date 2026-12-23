@@ -52,12 +52,6 @@ export const nav: NavItem[] = [
   { label: "Contact", href: "/contact" },
 ];
 
-export const heroSlides = [
-  { image: "/images/hero-1.jpg", sub: "A community in Ghana", title: "Growing in Faith, Knowledge and Leadership, Together." },
-  { image: "/images/hero-2.jpg", sub: "Faith · Scholarship · Service", title: "A Place to Ask Questions and Find Your Purpose." },
-  { image: "/images/hero-3.jpg", sub: "Welcome to Da'at Elohim", title: "Come Learn, Grow and Serve With Us." },
-];
-
 export const focusAreas = [
   { title: "Spirituality", body: "Reflection and conversation that deepen faith and its place in everyday life." },
   { title: "Academics", body: "Thoughtful engagement with ideas, scholarship and learning across disciplines." },
