@@ -14,6 +14,8 @@ create table if not exists public.profiles (
 
 alter table public.profiles enable row level security;
 
+grant select, insert, update, delete on public.profiles to anon, authenticated, service_role;
+
 create policy "Members can view own profile"
   on public.profiles for select
   using (auth.uid() = id);
