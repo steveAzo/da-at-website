@@ -11,12 +11,73 @@ export const site = {
   description:
     "Da'at Elohim is a Ghana-based community for growth in faith, scholarship, leadership and service.",
   location: "Ghana",
+  /**
+   * Cover photo shown framed on the right of the home page hero (portrait
+   * orientation works best). Put the file in public/images/
+   * (for example public/images/hero.jpg) and set this to "/images/hero.jpg".
+   * While it is null, the hero shows only the programme card there.
+   */
+  heroImage: "/images/hero.jpg" as string | null,
 };
 
 export const nav = [
   { href: "/about", label: "About" },
+  { href: "/leadership", label: "Leadership" },
   { href: "/programmes", label: "Programmes" },
   { href: "/contact", label: "Contact" },
+];
+
+export type Person = {
+  name: string;
+  role: string;
+  photo: string | null; // path under public/, or null to show initials
+  linkedin?: string;
+};
+
+export const lead = {
+  name: "Osman Sani Mohammed",
+  role: "Founder & CEO",
+  photo: "/team/osman-sani-mohammed.jpg",
+  linkedin: "https://www.linkedin.com/in/osman-sani-mohammed-7b5600260/",
+  bio: [
+    "Osman Sani Mohammed is a leadership coach and the founder of Da'at Elohim. He leads the organisation's vision of growing young people in faith, knowledge and leadership.",
+    "Alongside his medical studies at the University for Development Studies, he serves as President of CMF, Ghana Coordinator for TSW and Team Lead of T&S Scholars. He is a KSP alumnus, a Creative Genius Award winner, and a sought-after speaker and MC.",
+  ],
+  highlights: [
+    "Leadership coach",
+    "Creative Genius Award winner",
+    "Team Lead, T&S Scholars",
+    "TSW Ghana Coordinator",
+    "CMF President",
+    "Speaker & MC",
+  ],
+};
+
+// Executives without fixed portfolios yet, so each is listed as "Executive".
+export const executives: Person[] = [
+  {
+    name: "Salamatu Osman",
+    role: "Executive",
+    photo: "/team/salamatu-osman.jpg",
+    linkedin: "https://www.linkedin.com/in/salamatu-osman-976b0b375/",
+  },
+  {
+    name: "Ebenezer Abule",
+    role: "Executive",
+    photo: "/team/ebenezer-abule.jpg",
+    linkedin: "https://www.linkedin.com/in/ebenezer-abule-845640337/",
+  },
+  {
+    name: "Brenda Atamina",
+    role: "Executive",
+    photo: "/team/brenda-atamina.jpg",
+    linkedin: "https://www.linkedin.com/in/brenda-atamina-695105349/",
+  },
+  // Photo to follow
+  { name: "Priscilla Atudiwe Atujona", role: "Executive", photo: null },
+  // CONFIRM: preferred form of name (LinkedIn: "Akisichab (Atuasiba) Sarafina")
+  { name: "Sarafina Akisichab", role: "Executive", photo: "/team/sarafina-akisichab.jpg" },
+  { name: "Edwin Gyasi Owusu", role: "Executive", photo: "/team/edwin-gyasi-owusu.jpg" },
 ];
 
 export const focusAreas = [
