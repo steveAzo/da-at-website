@@ -2,7 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { Portrait } from "@/components/portrait";
 import { ButtonLink, Container, Eyebrow } from "@/components/ui";
-import { executives, focusAreas, lead, offerings, site, stats } from "@/lib/content";
+import { ImpactGrid } from "@/components/impact";
+import { SupportGrid } from "@/components/support";
+import { executives, focusAreas, impactStories, lead, offerings, site, stats } from "@/lib/content";
 
 function ProgrammeCard({ className = "" }: { className?: string }) {
   return (
@@ -25,8 +27,8 @@ function ProgrammeCard({ className = "" }: { className?: string }) {
 function Hero() {
   return (
     <section className="relative overflow-hidden bg-ink text-paper">
-      <div className="absolute -right-40 -top-40 h-[36rem] w-[36rem] rounded-full bg-[#3b5fa8]/35 blur-3xl" />
-      <div className="absolute -bottom-64 left-1/3 h-[30rem] w-[30rem] rounded-full bg-[#c9a25a]/15 blur-3xl" />
+      <div className="float-slow absolute -right-40 -top-40 h-[36rem] w-[36rem] rounded-full bg-[#3b5fa8]/35 blur-3xl" />
+      <div className="float-slow absolute -bottom-64 left-1/3 h-[30rem] w-[30rem] rounded-full bg-[#c9a25a]/15 blur-3xl [animation-delay:-7s]" />
       <div
         className="absolute inset-0 opacity-[0.07]"
         style={{
@@ -40,14 +42,14 @@ function Hero() {
       <Container className="relative">
         <div className="grid items-center gap-12 pb-16 pt-20 md:pt-28 lg:grid-cols-[7fr_5fr] lg:gap-16 lg:pb-20">
           <div>
-            <p className="text-xs font-medium uppercase tracking-[0.18em] text-gold-light">
+            <p className="enter text-xs font-medium uppercase tracking-[0.18em] text-gold-light">
               A community in {site.location}
             </p>
-            <h1 className="mt-6 max-w-3xl font-serif text-5xl leading-[1.04] tracking-tight md:text-7xl">
+            <h1 className="enter mt-6 max-w-3xl font-serif [--d:0.08s] text-5xl leading-[1.04] tracking-tight md:text-7xl">
               {site.tagline}
             </h1>
-            <p className="mt-8 max-w-xl text-lg leading-relaxed text-paper/75 md:text-xl">{site.description}</p>
-            <div className="mt-10 flex flex-wrap gap-3">
+            <p className="enter mt-8 max-w-xl text-lg leading-relaxed text-paper/75 [--d:0.16s] md:text-xl">{site.description}</p>
+            <div className="enter mt-10 flex flex-wrap gap-3 [--d:0.24s]">
               <Link
                 href="/join"
                 className="inline-flex h-12 items-center rounded-full bg-paper px-7 text-[15px] font-medium text-ink transition-colors hover:bg-gold-soft"
@@ -64,7 +66,7 @@ function Hero() {
           </div>
 
           {site.heroImage ? (
-            <div className="relative lg:pl-10">
+            <div className="enter relative [--d:0.2s] lg:pl-10">
               <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] ring-1 ring-paper/15 sm:aspect-[4/5] lg:aspect-[2/3]">
                 <Image
                   src={site.heroImage}
@@ -72,18 +74,18 @@ function Hero() {
                   fill
                   priority
                   sizes="(min-width: 1024px) 460px, 100vw"
-                  className="object-cover"
+                  className="zoom-out object-cover"
                 />
                 <div className="absolute inset-0 bg-linear-to-t from-ink/60 via-transparent to-transparent" />
               </div>
-              <ProgrammeCard className="mt-6 lg:absolute lg:-bottom-10 lg:-left-4 lg:mt-0 lg:w-80" />
+              <ProgrammeCard className="enter mt-6 [--d:0.5s] lg:absolute lg:-bottom-10 lg:-left-4 lg:mt-0 lg:w-80" />
             </div>
           ) : (
-            <ProgrammeCard className="lg:ml-auto lg:max-w-sm" />
+            <ProgrammeCard className="enter [--d:0.3s] lg:ml-auto lg:max-w-sm" />
           )}
         </div>
 
-        <dl className="grid grid-cols-3 border-t border-paper/15 py-8 lg:mt-6">
+        <dl className="enter grid grid-cols-3 border-t border-paper/15 py-8 [--d:0.6s] lg:mt-6">
           {stats.map((s) => (
             <div key={s.label} className="flex flex-col pr-4">
               <dt className="order-2 mt-1 text-xs text-paper/60 sm:text-sm">{s.label}</dt>
@@ -100,7 +102,7 @@ function LeadershipPreview() {
   return (
     <section className="border-t border-line/70 bg-sand/50">
       <Container className="grid items-center gap-12 py-24 md:py-32 lg:grid-cols-[2fr_3fr] lg:gap-20">
-        <div className="relative mx-auto w-full max-w-md">
+        <div className="reveal relative mx-auto w-full max-w-md">
           <Portrait
             name={lead.name}
             photo={lead.photo}
@@ -113,7 +115,7 @@ function LeadershipPreview() {
           </div>
         </div>
 
-        <div>
+        <div className="reveal">
           <Eyebrow>Our leadership</Eyebrow>
           <h2 className="mt-4 font-serif text-3xl leading-tight tracking-tight md:text-5xl">
             Led by young people, for the next generation.
@@ -122,7 +124,7 @@ function LeadershipPreview() {
 
           <div className="mt-10 flex items-center gap-5">
             <div className="flex -space-x-3">
-              {executives.slice(0, 5).map((p) => (
+              {executives.slice(0, 6).map((p) => (
                 <Portrait
                   key={p.name}
                   name={p.name}
@@ -131,6 +133,11 @@ function LeadershipPreview() {
                   className="h-12 w-12 rounded-full ring-4 ring-sand [&_span]:text-sm"
                 />
               ))}
+              {executives.length > 6 && (
+                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-ink text-xs font-medium text-paper ring-4 ring-sand">
+                  +{executives.length - 6}
+                </span>
+              )}
             </div>
             <p className="text-sm text-ink-soft">
               With {executives.length} executives serving alongside him.
@@ -154,7 +161,7 @@ export default function HomePage() {
       {/* What we do */}
       <section>
         <Container className="py-24 md:py-32">
-          <div className="max-w-2xl">
+          <div className="reveal max-w-2xl">
             <Eyebrow>What we do</Eyebrow>
             <h2 className="mt-4 font-serif text-3xl leading-tight tracking-tight md:text-5xl">
               Conversation, training and community, week after week.
@@ -162,7 +169,7 @@ export default function HomePage() {
           </div>
           <div className="mt-14 grid gap-px overflow-hidden rounded-3xl border border-line/70 bg-line/70 md:grid-cols-3">
             {offerings.map((o, i) => (
-              <Link key={o.title} href={o.href} className="group bg-paper p-8 transition-colors hover:bg-sand/50 md:p-10">
+              <Link key={o.title} href={o.href} className="reveal group bg-paper p-8 transition-colors hover:bg-sand/50 md:p-10">
                 <p className="text-xs text-muted">0{i + 1}</p>
                 <h3 className="mt-4 font-serif text-2xl">{o.title}</h3>
                 <p className="mt-3 leading-relaxed text-ink-soft">{o.body}</p>
@@ -178,13 +185,13 @@ export default function HomePage() {
       {/* Focus areas */}
       <section className="border-t border-line/70">
         <Container className="grid gap-16 py-24 md:grid-cols-[1fr_2fr] md:py-32">
-          <div>
+          <div className="reveal">
             <Eyebrow>Our focus</Eyebrow>
             <h2 className="mt-4 font-serif text-3xl leading-tight tracking-tight md:text-5xl">Four areas of growth.</h2>
           </div>
           <div className="grid gap-x-12 gap-y-10 sm:grid-cols-2">
             {focusAreas.map((f, i) => (
-              <div key={f.title} className="border-t border-line pt-6">
+              <div key={f.title} className="reveal border-t border-line pt-6">
                 <p className="text-xs text-muted">0{i + 1}</p>
                 <h3 className="mt-2 font-serif text-2xl">{f.title}</h3>
                 <p className="mt-2 leading-relaxed text-ink-soft">{f.body}</p>
@@ -194,10 +201,49 @@ export default function HomePage() {
         </Container>
       </section>
 
+      {/* Impact */}
+      <section className="border-t border-line/70 bg-sand/50">
+        <Container className="py-24 md:py-32">
+          <div className="reveal flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
+            <div className="max-w-2xl">
+              <Eyebrow>Impact</Eyebrow>
+              <h2 className="mt-4 font-serif text-3xl leading-tight tracking-tight md:text-5xl">Stories of growth.</h2>
+              <p className="mt-4 text-lg leading-relaxed text-ink-soft">
+                Stories and messages from the people our community has shaped.
+              </p>
+            </div>
+            {impactStories.length > 0 && (
+              <ButtonLink href="/impact" variant="secondary">
+                All stories
+              </ButtonLink>
+            )}
+          </div>
+          <div className="mt-14">
+            <ImpactGrid stories={impactStories} limit={3} />
+          </div>
+        </Container>
+      </section>
+
+      {/* Support */}
+      <section>
+        <Container className="py-24 md:py-32">
+          <div className="reveal max-w-2xl">
+            <Eyebrow>Support our mission</Eyebrow>
+            <h2 className="mt-4 font-serif text-3xl leading-tight tracking-tight md:text-5xl">Stand with us.</h2>
+            <p className="mt-4 text-lg leading-relaxed text-ink-soft">
+              Da’at Elohim is built by volunteers. Your time, partnership and gifts help it reach further.
+            </p>
+          </div>
+          <div className="mt-14">
+            <SupportGrid />
+          </div>
+        </Container>
+      </section>
+
       {/* Call to action */}
       <section className="px-4 pb-4 sm:px-6 sm:pb-6">
-        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-ink text-paper">
-          <div className="absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[#3b5fa8]/40 blur-3xl" />
+        <div className="reveal relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-ink text-paper">
+          <div className="float-slow absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[#3b5fa8]/40 blur-3xl" />
           <Container className="relative flex flex-col items-start gap-8 py-20 md:flex-row md:items-center md:justify-between">
             <div className="max-w-xl">
               <h2 className="font-serif text-3xl leading-tight tracking-tight md:text-5xl">Be part of what comes next.</h2>

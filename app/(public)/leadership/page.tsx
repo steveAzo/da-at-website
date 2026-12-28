@@ -17,7 +17,7 @@ export default function LeadershipPage() {
       {/* Lead */}
       <section>
         <Container className="grid items-center gap-12 py-20 md:py-28 lg:grid-cols-[5fr_6fr] lg:gap-20">
-          <div className="relative">
+          <div className="reveal relative">
             <div className="absolute -bottom-4 -right-4 hidden h-full w-full rounded-[2rem] border border-gold/40 lg:block" />
             <Portrait
               name={lead.name}
@@ -27,7 +27,7 @@ export default function LeadershipPage() {
               className="aspect-[4/5] rounded-[2rem]"
             />
           </div>
-          <div>
+          <div className="reveal">
             <Eyebrow>{lead.role}</Eyebrow>
             <h2 className="mt-4 font-serif text-4xl leading-tight tracking-tight md:text-5xl">{lead.name}</h2>
             <div className="mt-8 space-y-5 text-lg leading-relaxed text-ink-soft">
@@ -59,7 +59,7 @@ export default function LeadershipPage() {
       {/* Executives */}
       <section className="border-t border-line/70 bg-sand/50">
         <Container className="py-20 md:py-28">
-          <div className="max-w-2xl">
+          <div className="reveal max-w-2xl">
             <Eyebrow>Executive team</Eyebrow>
             <h2 className="mt-4 font-serif text-3xl leading-tight tracking-tight md:text-4xl">
               Serving the community together.
@@ -67,12 +67,12 @@ export default function LeadershipPage() {
           </div>
           <ul className="mt-14 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
             {executives.map((p) => (
-              <li key={p.name}>
+              <li key={p.name} className="reveal group">
                 <Portrait
                   name={p.name}
                   photo={p.photo}
                   sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw"
-                  className="aspect-square rounded-2xl"
+                  className="aspect-square rounded-2xl [&_img]:transition-transform [&_img]:duration-700 group-hover:[&_img]:scale-105"
                 />
                 <div className="mt-5 flex items-start justify-between gap-4">
                   <div>

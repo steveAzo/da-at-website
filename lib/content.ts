@@ -24,6 +24,8 @@ export const nav = [
   { href: "/about", label: "About" },
   { href: "/leadership", label: "Leadership" },
   { href: "/programmes", label: "Programmes" },
+  { href: "/impact", label: "Impact" },
+  { href: "/support", label: "Support" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -75,9 +77,63 @@ export const executives: Person[] = [
   },
   // Photo to follow
   { name: "Priscilla Atudiwe Atujona", role: "Executive", photo: null },
-  // CONFIRM: preferred form of name (LinkedIn: "Akisichab (Atuasiba) Sarafina")
   { name: "Sarafina Akisichab", role: "Executive", photo: "/team/sarafina-akisichab.jpg" },
   { name: "Edwin Gyasi Owusu", role: "Executive", photo: "/team/edwin-gyasi-owusu.jpg" },
+  { name: "Esther Karymah", role: "Executive", photo: "/team/esther-karymah.jpg" },
+  { name: "Alberta Mbilla", role: "Executive", photo: "/team/alberta-mbilla.jpg" },
+  { name: "Jesse Sunnuma Sembie", role: "Executive", photo: "/team/jesse-sunnuma-sembie.jpg" },
+  { name: "Amalia Sobiesuo", role: "Executive", photo: "/team/amalia-sobiesuo.jpg" },
+  { name: "Stephen Kwaku Azongo", role: "Executive", photo: "/team/stephen-azongo.jpg" },
+];
+
+/**
+ * Impact stories and messages. Add real ones only, with the person's permission.
+ * The Impact section and page show a "first stories coming soon" state while
+ * this list is empty. Example entry:
+ * {
+ *   quote: "What the programme changed for me, in their own words.",
+ *   name: "Full name",
+ *   context: "Leadership Training Programme, Cohort 3",
+ *   photo: "/impact/full-name.jpg", // optional, file in public/impact/
+ *   kind: "story",                   // "story" (from a member) or "message" (to the community)
+ * },
+ */
+export type ImpactStory = {
+  quote: string;
+  name: string;
+  context: string;
+  photo?: string;
+  kind: "story" | "message";
+};
+
+export const impactStories: ImpactStory[] = [];
+
+/** Ways to support Da'at Elohim, shown on the home page and the Support page. */
+export const supportWays = [
+  {
+    title: "Volunteer",
+    body: "Give your time and skills: facilitate a session, mentor a cohort, design, write or help run events.",
+    action: "Offer to volunteer",
+    href: "/contact",
+  },
+  {
+    title: "Partner with us",
+    body: "Organisations, churches and institutions can partner on programmes, events and outreach.",
+    action: "Start a conversation",
+    href: "/contact",
+  },
+  {
+    title: "Give",
+    body: "Your gifts help fund leadership training, resources and gatherings. Online giving is coming soon.",
+    action: "Ask about giving",
+    href: "/contact",
+  },
+  {
+    title: "Spread the word",
+    body: "Invite friends who would grow with us, and share our programmes with your networks.",
+    action: "Invite someone to join",
+    href: "/join",
+  },
 ];
 
 export const focusAreas = [

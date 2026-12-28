@@ -40,9 +40,11 @@ export function PageHeader({ eyebrow, title, lead }: { eyebrow: string; title: s
   return (
     <section className="border-b border-line/70">
       <Container className="py-20 md:py-28">
-        <Eyebrow>{eyebrow}</Eyebrow>
-        <h1 className="mt-4 max-w-3xl font-serif text-4xl leading-tight tracking-tight md:text-5xl">{title}</h1>
-        {lead && <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink-soft">{lead}</p>}
+        <div className="enter">
+          <Eyebrow>{eyebrow}</Eyebrow>
+        </div>
+        <h1 className="enter mt-4 max-w-3xl [--d:0.08s] font-serif text-4xl leading-tight tracking-tight md:text-5xl">{title}</h1>
+        {lead && <p className="enter mt-6 max-w-2xl [--d:0.16s] text-lg leading-relaxed text-ink-soft">{lead}</p>}
       </Container>
     </section>
   );
