@@ -44,6 +44,22 @@ export function Honeypot() {
   );
 }
 
+/** Shown in place of a form while SITE_FORMS_OPEN is off. */
+export function FormsClosed({ title, message }: { title: string; message: string }) {
+  return (
+    <div className="flex h-full flex-col justify-center rounded-2xl p-4 text-center sm:p-8">
+      <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-gold-soft text-gold">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 7v5l3 2" />
+        </svg>
+      </div>
+      <h2 className="mt-6 font-serif text-2xl">{title}</h2>
+      <p className="mx-auto mt-2 max-w-sm leading-relaxed text-ink-soft">{message}</p>
+    </div>
+  );
+}
+
 export function FormSuccess({ title, message }: { title: string; message: string }) {
   return (
     <div className="rounded-2xl border border-line/70 bg-white p-10 text-center">

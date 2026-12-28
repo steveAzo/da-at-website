@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import { FormsClosed } from "@/components/form";
 import { RegistrationForm } from "@/components/registration-form";
 import { Container, Eyebrow } from "@/components/ui";
+import { flags } from "@/lib/flags";
 
 export const metadata: Metadata = { title: "Join" };
 
@@ -29,10 +31,17 @@ export default function JoinPage() {
             </li>
           ))}
         </ul>
-        <p className="mt-10 text-sm text-muted">It takes under three minutes.</p>
+        {flags.formsOpen && <p className="mt-10 text-sm text-muted">It takes under three minutes.</p>}
       </div>
       <div className="rounded-3xl border border-line/70 bg-white/60 p-6 sm:p-10">
-        <RegistrationForm />
+        {flags.formsOpen ? (
+          <RegistrationForm />
+        ) : (
+          <FormsClosed
+            title="Registration opens soon"
+            message="We are putting the final pieces in place to keep your information safe. Online registration will open here shortly."
+          />
+        )}
       </div>
     </Container>
   );
