@@ -24,6 +24,7 @@ export const nav = [
   { href: "/about", label: "About" },
   { href: "/leadership", label: "Leadership" },
   { href: "/programmes", label: "Programmes" },
+  { href: "/sessions", label: "Sessions" },
   { href: "/impact", label: "Impact" },
   { href: "/support", label: "Support" },
   { href: "/contact", label: "Contact" },
@@ -84,6 +85,7 @@ export const executives: Person[] = [
   { name: "Jesse Sunnuma Sembie", role: "Executive", photo: "/team/jesse-sunnuma-sembie.jpg" },
   { name: "Amalia Sobiesuo", role: "Executive", photo: "/team/amalia-sobiesuo.jpg" },
   { name: "Stephen Kwaku Azongo", role: "Executive", photo: "/team/stephen-azongo.jpg" },
+  { name: "Dagunga Evelyn", role: "Executive", photo: "/team/dagunga-evelyn.jpg" },
 ];
 
 /**
@@ -192,3 +194,179 @@ export const interests = [
   { value: "social_development", label: "Social development" },
   { value: "careers", label: "Careers and personal development" },
 ] as const;
+
+/* ------------------------------------------------------------------ */
+/* Sessions: past and upcoming events. Newest last; pages sort them.    */
+/* Guest names are spelled as they appear on each flyer.               */
+/* ------------------------------------------------------------------ */
+
+export type SessionRole = "Speaker" | "Guest speaker" | "Moderator" | "Host";
+
+export type Session = {
+  slug: string;
+  title: string;
+  subtitle?: string;
+  /** ISO date, YYYY-MM-DD */
+  date: string;
+  time?: string;
+  format: "Webinar" | "Seminar" | "Video";
+  venue: string;
+  partner?: string;
+  people: { name: string; role: SessionRole; note?: string }[];
+  topics?: string[];
+  /** Path under /public, or null when there is no flyer */
+  flyer: string | null;
+};
+
+export const sessions: Session[] = [
+  {
+    slug: "art-of-reading",
+    title: "Mastering the Art of Reading",
+    subtitle: "A tool for growth",
+    date: "2026-01-17",
+    time: "7:30 PM",
+    format: "Webinar",
+    venue: "Google Meet",
+    people: [
+      { name: "Sarafina Akisichab", role: "Guest speaker" },
+      { name: "Alberta Mbilla", role: "Moderator" },
+    ],
+    flyer: "/sessions/art-of-reading.jpg",
+  },
+  {
+    slug: "not-behind-just-undiscovered",
+    title: "Not Behind! Just Undiscovered",
+    subtitle: "An Independence Day webinar",
+    date: "2026-03-07",
+    time: "7:00 PM GMT",
+    format: "Webinar",
+    venue: "Google Meet",
+    partner: "GACC Foundation",
+    people: [
+      { name: "Osman Sani Mohammed", role: "Speaker", note: "Kufuor Scholar, Founder of Da’at Elohim" },
+      { name: "Anastesia G.", role: "Speaker", note: "Founder, GACC Foundation" },
+      { name: "Nereus M. Gyasi", role: "Speaker", note: "3× Valedictorian, KNUST" },
+    ],
+    flyer: "/sessions/not-behind-just-undiscovered.jpg",
+  },
+  {
+    slug: "purpose-driven-life",
+    title: "Purpose Driven Life",
+    date: "2026-03-23",
+    time: "7:30 PM",
+    format: "Webinar",
+    venue: "Google Meet",
+    people: [
+      { name: "Eld. Dr. Nathaniel Annan", role: "Guest speaker" },
+      { name: "Louis Larry", role: "Moderator" },
+    ],
+    flyer: "/sessions/purpose-driven-life.jpg",
+  },
+  {
+    slug: "the-gold-in-you",
+    title: "The Gold in You",
+    date: "2026-04-29",
+    time: "7:30 PM",
+    format: "Webinar",
+    venue: "Google Meet",
+    people: [
+      { name: "Osman Sani Mohammed", role: "Speaker" },
+      { name: "Benedicta Sowu", role: "Moderator" },
+    ],
+    flyer: "/sessions/the-gold-in-you.jpg",
+  },
+  {
+    slug: "beyond-imagining",
+    title: "Beyond Imagining",
+    subtitle: "Building competence for a competitive world",
+    date: "2026-05-09",
+    time: "9:00 AM",
+    format: "Seminar",
+    venue: "BB Waddy, College of Health, Kintampo",
+    partner: "Diagnostic Radiographical Technology Students’ Association (DRASTA), COHK",
+    people: [
+      { name: "Dr. David K. Adu", role: "Speaker", note: "Head of Department, DRASTA" },
+      { name: "Dr. William O. Beateng", role: "Speaker", note: "Head of Programmes, DRASTA" },
+      { name: "Jeremiah M. Bebelleh", role: "Host", note: "President, DRASTA" },
+      { name: "Osman Sani Mohammed", role: "Speaker", note: "Founder, Da’at Elohim" },
+      { name: "Edith Newman", role: "Speaker", note: "Founder, Ivysons Help Foundation" },
+      { name: "Ebenezer Abule", role: "Speaker", note: "President, Da’at Elohim COHK" },
+    ],
+    topics: [
+      "Future-ready competence",
+      "AI and medical imaging",
+      "Leadership and personal growth",
+      "CV and interview guidance",
+      "Scholarship opportunities",
+    ],
+    flyer: "/sessions/beyond-imagining.jpg",
+  },
+  {
+    slug: "personal-branding",
+    title: "Personal Branding",
+    date: "2026-07-17",
+    time: "5:00 PM GMT",
+    format: "Webinar",
+    venue: "Google Meet",
+    people: [
+      { name: "Elizabeth Dansoa O.", role: "Speaker", note: "Oxford alumna, Weidenfeld-Hoffmann Scholar" },
+      { name: "Osman Sani Mohammed", role: "Host" },
+      { name: "Mary Hanson", role: "Moderator", note: "Public speaker, sickle cell awareness advocate" },
+    ],
+    flyer: "/sessions/personal-branding.jpg",
+  },
+  {
+    slug: "financial-literacy",
+    title: "Financial Literacy",
+    date: "2026-08-15",
+    time: "7:00 PM GMT",
+    format: "Webinar",
+    venue: "Google Meet",
+    people: [{ name: "Ishmael Kwame Wakpal", role: "Speaker" }],
+    topics: ["Thinking better about money", "Managing money wisely", "Building financial freedom", "Stocks and shares"],
+    flyer: "/sessions/financial-literacy.jpg",
+  },
+  {
+    slug: "academic-excellence",
+    title: "Academic Excellence",
+    date: "2026-09-26",
+    time: "7:30 PM",
+    format: "Webinar",
+    venue: "Google Meet",
+    people: [
+      { name: "Micheal Kweku Kissi Darko", role: "Speaker", note: "Valedictorian, BSc Computer Science, GIMPA" },
+      { name: "Stephen Ametordzi", role: "Speaker", note: "Medical student and health advocate" },
+      { name: "Priscilla Atudiwe Atujona", role: "Moderator" },
+      { name: "Yaro Yenpini Salvation", role: "Moderator" },
+    ],
+    flyer: "/sessions/academic-excellence.jpg",
+  },
+  {
+    // CONFIRM: title of the video and where it can be watched
+    slug: "mental-health",
+    title: "Mental Health",
+    subtitle: "A video on caring for our minds",
+    date: "2026-10-10",
+    format: "Video",
+    venue: "Online",
+    people: [],
+    flyer: null,
+  },
+  {
+    slug: "scholarship-blueprint",
+    title: "The Scholarship Blueprint",
+    subtitle: "The art and strategy of crafting scholarship-winning applications",
+    date: "2026-11-21",
+    time: "7:30 PM",
+    format: "Webinar",
+    venue: "Google Meet",
+    people: [],
+    topics: [
+      "Where to start",
+      "Scholarships open now",
+      "Writing strong essays and applications",
+      "Tips to improve your chances",
+    ],
+    flyer: "/sessions/scholarship-blueprint.jpg",
+  },
+];

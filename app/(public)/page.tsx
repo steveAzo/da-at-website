@@ -3,8 +3,9 @@ import Link from "next/link";
 import { Portrait } from "@/components/portrait";
 import { ButtonLink, Container, Eyebrow } from "@/components/ui";
 import { ImpactGrid } from "@/components/impact";
+import { newestFirst, SessionStrip } from "@/components/sessions";
 import { SupportGrid } from "@/components/support";
-import { executives, focusAreas, impactStories, lead, offerings, site, stats } from "@/lib/content";
+import { executives, focusAreas, impactStories, lead, offerings, sessions, site, stats } from "@/lib/content";
 
 function ProgrammeCard({ className = "" }: { className?: string }) {
   return (
@@ -176,6 +177,29 @@ export default function HomePage() {
                 <p className="mt-8 text-sm text-gold transition-transform group-hover:translate-x-1">Learn more →</p>
               </Link>
             ))}
+          </div>
+        </Container>
+      </section>
+
+      {/* Recent sessions */}
+      <section className="border-t border-line/70">
+        <Container className="py-24 md:py-32">
+          <div className="reveal flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
+            <div className="max-w-2xl">
+              <Eyebrow>Sessions</Eyebrow>
+              <h2 className="mt-4 font-serif text-3xl leading-tight tracking-tight md:text-5xl">
+                {sessions.length} sessions this year, and counting.
+              </h2>
+              <p className="mt-4 text-lg leading-relaxed text-ink-soft">
+                From the art of reading to financial literacy, here is what we have been learning together.
+              </p>
+            </div>
+            <ButtonLink href="/sessions" variant="secondary">
+              See all sessions
+            </ButtonLink>
+          </div>
+          <div className="mt-14">
+            <SessionStrip sessions={newestFirst(sessions).filter((s) => s.flyer).slice(0, 4)} />
           </div>
         </Container>
       </section>

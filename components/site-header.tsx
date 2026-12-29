@@ -17,7 +17,7 @@ export function SiteHeader() {
           {site.name}
         </Link>
 
-        <nav className="hidden items-center gap-8 md:flex">
+        <nav className="hidden items-center gap-7 lg:flex">
           {nav.map((item) => (
             <Link
               key={item.href}
@@ -36,7 +36,7 @@ export function SiteHeader() {
 
         <button
           type="button"
-          className="-mr-2 p-2 md:hidden"
+          className="-mr-2 p-2 lg:hidden"
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
@@ -48,7 +48,7 @@ export function SiteHeader() {
       </div>
 
       {open && (
-        <nav className="border-t border-line/70 px-6 pb-6 pt-2 md:hidden">
+        <nav className="border-t border-line/70 px-6 pb-6 pt-2 lg:hidden">
           {nav.map((item) => (
             <Link
               key={item.href}

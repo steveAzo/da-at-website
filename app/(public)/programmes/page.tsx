@@ -81,6 +81,9 @@ export default function ProgrammesPage() {
               We are building a home for recorded discussions, publications and training materials, so the knowledge
               shared in our community is preserved for every member.
             </p>
+            <ButtonLink href="/sessions" variant="secondary" className="mt-8">
+              See this year&rsquo;s sessions
+            </ButtonLink>
           </div>
         </Container>
       </section>
